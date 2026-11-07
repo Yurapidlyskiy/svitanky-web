@@ -6,7 +6,7 @@ export function LocationMapCard() {
   const city = t('city');
 
   return (
-    <div className="rounded-3xl bg-[#fefdf9] p-4 shadow-[0_12px_40px_-12px_rgba(0,69,116,0.18)] sm:p-8">
+    <div className="rounded-3xl bg-[#fefdf9] p-4 shadow-lift sm:p-8">
       <div className="relative">
         <Image
           alt={t('mapAlt', { city })}

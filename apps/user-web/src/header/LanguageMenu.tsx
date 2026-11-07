@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import { useLanguageSwitch } from './useLanguageSwitch';
 
-/** Desktop language dropdown. Hidden while the site serves a single language. */
+/** Desktop language dropdown. Languages still being translated are listed but disabled. */
 export function LanguageMenu() {
   const t = useTranslations('header.language');
   const [isOpen, setIsOpen] = useState(false);
@@ -51,11 +51,15 @@ export function LanguageMenu() {
           {languages.map((option) => (
             <button
               aria-current={option.locale === locale ? 'true' : undefined}
-              className={`w-full rounded-xl px-4 py-2 text-left text-sm font-bold transition-colors focus-visible:outline-none ${
+              aria-disabled={!option.available || undefined}
+              className={`flex w-full items-center justify-between gap-3 whitespace-nowrap rounded-xl px-4 py-2 text-left text-sm font-bold transition-colors focus-visible:outline-none ${
                 option.locale === locale
                   ? 'bg-sky-100 text-sky-800'
-                  : 'text-sky-800 hover:bg-sky-100 focus-visible:bg-sky-100'
+                  : option.available
+                    ? 'text-sky-800 hover:bg-sky-100 focus-visible:bg-sky-100'
+                    : 'cursor-not-allowed text-sky-800/45'
               }`}
+              disabled={!option.available}
               key={option.locale}
               lang={option.locale}
               onClick={() => select(option.locale)}
@@ -63,6 +67,11 @@ export function LanguageMenu() {
               type="button"
             >
               {option.label}
+              {!option.available && (
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-700">
+                  {t('soon')}
+                </span>
+              )}
             </button>
           ))}
         </div>

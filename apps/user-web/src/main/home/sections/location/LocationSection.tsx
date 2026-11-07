@@ -10,11 +10,11 @@ export function LocationSection() {
   const t = useTranslations('home.location');
 
   return (
-    <Section aria-label={t('eyebrow')} id="location">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <Section aria-label={t('eyebrow')} contained id="location">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <LocationMapCard />
 
-        <div className="max-w-xl">
+        <div>
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-amber-600 sm:text-sm">
             {t('eyebrow')}
           </p>

@@ -4,27 +4,30 @@ type GalleryArrowButtonProps = {
   onClick: () => void;
 };
 
+/** Round arrow sitting on the centre card's edge, half over the neighbouring card. */
 export function GalleryArrowButton({ direction, label, onClick }: GalleryArrowButtonProps) {
   const isPrev = direction === 'prev';
 
   return (
     <button
       aria-label={label}
-      className={`absolute top-1/2 z-10 -translate-y-1/2 text-amber-400/70 transition-colors duration-200 ease-out hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 ${
-        isPrev ? 'left-3 sm:left-6' : 'right-3 sm:right-6'
+      className={`pointer-events-auto absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-brand-navy text-white shadow-lg shadow-brand-navy/25 transition-[background-color,transform] duration-200 ease-out hover:bg-brand-amber hover:text-brand-navy active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy sm:size-14 ${
+        isPrev ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'
       }`}
       onClick={onClick}
-      onPointerDown={(event) => event.stopPropagation()}
       type="button"
     >
-      <svg aria-hidden="true" className="h-10 w-8 sm:h-14 sm:w-11" viewBox="0 0 44 60">
-        <path
-          d={isPrev ? 'M36 6 6 30 36 54Z' : 'M8 6 38 30 8 54Z'}
-          fill="currentColor"
-          stroke="currentColor"
-          strokeLinejoin="round"
-          strokeWidth="10"
-        />
+      <svg
+        aria-hidden="true"
+        className="size-5 sm:size-6"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+      >
+        <path d={isPrev ? 'M19 12H5M11 6l-6 6 6 6' : 'M5 12h14M13 6l6 6-6 6'} />
       </svg>
     </button>
   );

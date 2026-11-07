@@ -1,26 +1,25 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
+import type { DirectionAccent, DirectionFocalPoint } from '@/shared/config/directions';
 import { Link } from '@/shared/i18n/navigation';
-import { StatIcon, type StatIconName } from '@/shared/ui';
 
-type ActivityDirectionAccent = 'amber' | 'navy' | 'green';
-export type ActivityImageFocalPoint = 'center' | 'upper';
+import { StatIcon, type StatIconName } from './StatIcon';
 
 type DirectionCardProps = {
-  accent?: ActivityDirectionAccent;
+  accent?: DirectionAccent;
   description: string;
   href: string;
   icon: StatIconName;
   image: { src: string; alt: string };
-  imageFocalPoint?: ActivityImageFocalPoint;
+  imageFocalPoint?: DirectionFocalPoint;
   imageSide?: 'left' | 'right';
   order: string;
   priority?: boolean;
   title: string;
 };
 
-const ACCENT_STYLES: Record<ActivityDirectionAccent, string> = {
+const ACCENT_STYLES: Record<DirectionAccent, string> = {
   amber: 'bg-amber-400 text-white',
   navy: 'bg-brand-navy-muted text-white',
   green: 'bg-brand-green text-white',
@@ -38,7 +37,7 @@ export function DirectionCard({
   priority = false,
   title,
 }: DirectionCardProps) {
-  const t = useTranslations('activities.directions');
+  const t = useTranslations('common.directions');
 
   return (
     <article className="grid overflow-hidden rounded-[28px] bg-white shadow-sm transition-shadow duration-200 ease-out hover:shadow-lg lg:grid-cols-2">

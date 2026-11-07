@@ -8,7 +8,7 @@ type MobileLanguageSwitcherProps = {
   itemClassName: string;
 };
 
-/** Language row at the bottom of the mobile menu. Hidden while the site serves one language. */
+/** Language row at the bottom of the mobile menu. Untranslated languages show greyed out. */
 export function MobileLanguageSwitcher({ itemClassName }: MobileLanguageSwitcherProps) {
   const t = useTranslations('header.language');
   const { isPending, languages, locale, switchTo } = useLanguageSwitch();
@@ -28,10 +28,15 @@ export function MobileLanguageSwitcher({ itemClassName }: MobileLanguageSwitcher
           <li key={option.locale}>
             <button
               aria-current={option.locale === locale ? 'true' : undefined}
-              aria-label={option.label}
-              className={`${itemClassName} cursor-pointer ${
-                option.locale === locale ? 'text-amber-500' : 'text-brand-navy hover:text-amber-500'
+              aria-label={option.available ? option.label : `${option.label} — ${t('soon')}`}
+              className={`${itemClassName} ${
+                option.locale === locale
+                  ? 'cursor-pointer text-amber-500'
+                  : option.available
+                    ? 'cursor-pointer text-brand-navy hover:text-amber-500'
+                    : 'cursor-not-allowed text-brand-navy/35'
               }`}
+              disabled={!option.available}
               lang={option.locale}
               onClick={() => switchTo(option.locale)}
               type="button"

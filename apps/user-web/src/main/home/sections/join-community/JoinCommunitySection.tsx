@@ -8,9 +8,9 @@ export function JoinCommunitySection() {
   const t = useTranslations('home.joinCommunity');
 
   return (
-    <Section aria-label={t('title')} className="py-16 lg:py-20" id="join-community">
-      <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="max-w-xl">
+    <Section aria-label={t('title')} className="py-16 lg:py-20" contained id="join-community">
+      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
           <h2 className="font-heading text-4xl font-black leading-tight text-brand-navy sm:text-5xl">
             {t('title')}
           </h2>

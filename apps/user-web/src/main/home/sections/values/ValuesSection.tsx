@@ -9,9 +9,9 @@ export function ValuesSection() {
   const t = useTranslations('home.values');
 
   return (
-    <Section aria-label={t('title')} className="flex flex-col" id="values">
+    <Section aria-label={t('title')} contained id="values">
       <SectionHeading>{t('title')}</SectionHeading>
-      <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
         {VALUES.map((value) => (
           <ValueCard
             description={t(`items.${value.id}.description`)}

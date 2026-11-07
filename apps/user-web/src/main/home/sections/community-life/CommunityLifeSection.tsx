@@ -9,11 +9,11 @@ export function CommunityLifeSection() {
   const t = useTranslations('home.communityLife');
 
   return (
-    <Section aria-label={t('title')} className="flex flex-col" id="community-life">
+    <Section aria-label={t('title')} contained id="community-life">
       <SectionHeading align="left" size="sm">
         {t('title')}
       </SectionHeading>
-      <div className="mx-auto mt-8 flex max-w-5xl flex-col gap-6">
+      <div className="mt-8 flex flex-col gap-6">
         {COMMUNITY_LIFE_ROWS.map(({ id, image }, index) => (
           <CommunityLifeRow
             image={{ alt: t(`rows.${id}.imageAlt`), src: image }}

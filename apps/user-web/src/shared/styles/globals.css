@@ -18,6 +18,9 @@
   --color-brand-sky-pale: #c5dbf0;
   --color-brand-sky-mist: #e7eefc;
   --color-brand-green: #5aa469;
+
+  /* Soft navy lift under cards and photo frames. */
+  --shadow-lift: 0 12px 40px -12px rgb(0 69 116 / 0.18);
 }
 
 :root {

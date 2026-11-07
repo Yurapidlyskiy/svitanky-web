@@ -30,7 +30,7 @@ export type SiteLanguage = {
 };
 
 // Each language is named in itself (an endonym), so these labels are never translated.
-// Only the locales enabled in `shared/i18n/locales.json` are shown in the switcher.
+// Languages not yet `enabled` in `shared/i18n/locales.json` show in the switcher as "soon".
 export const SITE_LANGUAGES: Record<string, SiteLanguage> = {
   en: { code: 'EN', label: 'English' },
   it: { code: 'IT', label: 'Italiano' },

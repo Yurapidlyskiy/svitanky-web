@@ -6,6 +6,8 @@ type SectionProps = ComponentPropsWithoutRef<'section'> & {
   tone?: 'canvas' | 'sand';
   /** Horizontal gutter at xl. `wide` is the fixed 100px gutter used by feed-style pages. */
   width?: 'default' | 'wide';
+  /** Wrap the content in the shared `max-w-7xl` column, so every section lines up. */
+  contained?: boolean;
 };
 
 const TONE_CLASS = {
@@ -22,6 +24,7 @@ const WIDTH_CLASS = {
 export function Section({
   children,
   className,
+  contained = false,
   tone = 'canvas',
   width = 'default',
   ...props
@@ -31,7 +34,7 @@ export function Section({
       className={cn('px-5 sm:px-8 lg:px-12', TONE_CLASS[tone], WIDTH_CLASS[width], className)}
       {...props}
     >
-      {children}
+      {contained ? <div className="mx-auto w-full max-w-7xl">{children}</div> : children}
     </section>
   );
 }

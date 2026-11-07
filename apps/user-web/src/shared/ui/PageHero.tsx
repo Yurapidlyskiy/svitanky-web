@@ -2,6 +2,8 @@ import { cn } from '@project/common-ui';
 import Image, { type StaticImageData } from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
 
+import { HeroBackdrop } from './HeroBackdrop';
+
 type PageHeroProps = {
   /** Statically imported, so the blur placeholder and the intrinsic size come for free. */
   image: StaticImageData;
@@ -17,8 +19,8 @@ type PageHeroProps = {
 
 /**
  * The full-bleed page header: one photo, two layouts.
- * Mobile — the photo fills what the first screen leaves after the text card, and the
- * card slides over it. Desktop — the photo is the background and the text sits on it.
+ * Mobile — the photo fills what the first screen leaves after the text card and stays
+ * pinned while the card and the rest of the page scroll over it. Desktop — the photo is the background and the text sits on it.
  * Both fill the first screen, whatever its proportions, so the photo is cropped to the
  * screen around `focus`. A parent may set `--hero-bleed` to push the bottom edge below
  * the fold (the home wave).
@@ -40,28 +42,30 @@ export function PageHero({
   return (
     <section
       aria-label={label}
-      className="relative isolate flex min-h-[calc(100svh-var(--site-header-height))] flex-col bg-canvas lg:min-h-[calc(100svh-var(--site-header-height)+var(--hero-bleed,0px))] lg:flex-row lg:items-center lg:overflow-hidden"
+      className="relative isolate flex min-h-[calc(100svh-var(--site-header-height))] flex-col bg-canvas [clip-path:inset(0)] lg:[clip-path:none] lg:min-h-[calc(100svh-var(--site-header-height)+var(--hero-bleed,0px))] lg:flex-row lg:items-center lg:overflow-hidden"
       id={id}
       style={style}
     >
-      <div className="sticky top-(--site-header-height) z-0 min-h-[28svh] w-full flex-1 lg:absolute lg:inset-0 lg:-z-10 lg:min-h-0">
-        <div className="absolute inset-0 bg-sand">
-          <Image
-            alt=""
-            className="object-cover object-(--hero-focus) lg:object-(--hero-focus-lg)"
-            fill
-            placeholder="blur"
-            preload
-            sizes="100vw"
-            src={image}
-          />
+      <div className="relative z-0 min-h-[28svh] w-full flex-1 lg:absolute lg:inset-0 lg:-z-10 lg:min-h-0">
+        <HeroBackdrop>
+          <div className="absolute inset-0 bg-sand">
+            <Image
+              alt=""
+              className="object-cover object-(--hero-focus) lg:object-(--hero-focus-lg)"
+              fill
+              placeholder="blur"
+              preload
+              sizes="100vw"
+              src={image}
+            />
 
-          <div className="hidden lg:block">
-            {overlay}
+            <div className="hidden lg:block">
+              {overlay}
 
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-canvas" />
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-canvas" />
+            </div>
           </div>
-        </div>
+        </HeroBackdrop>
       </div>
 
       <div

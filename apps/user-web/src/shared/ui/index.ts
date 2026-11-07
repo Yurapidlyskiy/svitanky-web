@@ -10,3 +10,4 @@ export type { Stat } from './StatsBar';
 export { StatsBar } from './StatsBar';
 export { StatIcon } from './StatIcon';
 export type { StatIconName } from './StatIcon';
+export { DirectionList } from './DirectionList';

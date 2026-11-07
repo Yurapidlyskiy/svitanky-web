@@ -9,9 +9,9 @@ export function ActivitiesSection() {
   const t = useTranslations('home.activities');
 
   return (
-    <Section aria-label={t('title')} className="flex flex-col" id="activities">
+    <Section aria-label={t('title')} contained id="activities">
       <SectionHeading>{t('title')}</SectionHeading>
-      <div className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-3">
+      <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-3">
         {ACTIVITIES.map(({ accent, href, id, image }) => (
           <ActivityCard
             accent={accent}
