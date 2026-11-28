@@ -1,5 +1,7 @@
 import { useTranslations } from 'next-intl';
 
+import { displayFont } from '@/shared/fonts/display';
+
 type HeroTitleProps = {
   className?: string;
 };
@@ -9,7 +11,7 @@ export function HeroTitle({ className = '' }: HeroTitleProps) {
 
   return (
     <h1
-      className={`font-display font-bold leading-[1.05] tracking-tight text-brand-navy ${className}`}
+      className={`${displayFont.variable} font-display font-bold leading-[1.05] tracking-tight text-brand-navy ${className}`}
     >
       {t.rich('title', {
         line: (chunks) => <span className="block">{chunks}</span>,

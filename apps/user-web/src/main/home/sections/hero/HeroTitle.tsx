@@ -1,4 +1,12 @@
 import { useTranslations } from 'next-intl';
+import { Nunito } from 'next/font/google';
+
+/** Only this title is set in Nunito (`.hero-title`), so only the home route preloads it. */
+const heroFont = Nunito({
+  subsets: ['cyrillic', 'latin'],
+  variable: '--font-nunito',
+  weight: '900',
+});
 
 type HeroTitleProps = {
   className?: string;
@@ -8,7 +16,7 @@ export function HeroTitle({ className = '' }: HeroTitleProps) {
   const t = useTranslations('home.hero');
 
   return (
-    <h1 className={`hero-title text-brand-navy ${className}`}>
+    <h1 className={`${heroFont.variable} hero-title text-brand-navy ${className}`}>
       {t.rich('title', {
         first: (chunks) => (
           <span className="relative block md:pl-[0.7em]">

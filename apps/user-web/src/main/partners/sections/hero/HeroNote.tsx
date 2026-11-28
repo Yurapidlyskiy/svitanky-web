@@ -1,5 +1,7 @@
 import { useTranslations } from 'next-intl';
 
+import { displayFont } from '@/shared/fonts/display';
+
 type HeroNoteProps = {
   className?: string;
 };
@@ -10,7 +12,11 @@ export function HeroNote({ className = '' }: HeroNoteProps) {
   return (
     <div className={`flex items-center gap-3 text-brand-navy ${className}`}>
       <div className="relative max-w-[13rem] -rotate-6">
-        <p className="font-display text-xl leading-snug font-bold sm:text-2xl">{t('note')}</p>
+        <p
+          className={`${displayFont.variable} font-display text-xl leading-snug font-bold sm:text-2xl`}
+        >
+          {t('note')}
+        </p>
 
         <svg
           aria-hidden="true"

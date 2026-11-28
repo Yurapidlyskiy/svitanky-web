@@ -8,26 +8,14 @@ import { ScrollToTopButton } from '@/shared/ui';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
-import { Balsamiq_Sans, Nunito } from 'next/font/google';
 import localFont from 'next/font/local';
 
+// The site-wide text face, preloaded everywhere. The two accent faces are declared where
+// they are used — Nunito in the home hero title, Balsamiq in shared/fonts/display.ts — so
+// only their routes preload them.
 const geistSans = localFont({
-  src: '../../shared/fonts/GeistVF.woff',
+  src: '../../shared/fonts/Geist-Variable.woff2',
   variable: '--font-geist-sans',
-});
-const geistMono = localFont({
-  src: '../../shared/fonts/GeistMonoVF.woff',
-  variable: '--font-geist-mono',
-});
-const balsamiqSans = Balsamiq_Sans({
-  subsets: ['cyrillic', 'latin'],
-  variable: '--font-balsamiq',
-  weight: ['400', '700'],
-});
-const nunito = Nunito({
-  subsets: ['cyrillic', 'latin'],
-  variable: '--font-nunito',
-  weight: ['800', '900'],
 });
 
 // Open Graph wants language_TERRITORY.
@@ -62,7 +50,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <html data-scroll-behavior="smooth" lang={locale}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${balsamiqSans.variable} ${nunito.variable} font-sans antialiased flex min-h-screen flex-col bg-background text-foreground`}
+        className={`${geistSans.variable} font-sans antialiased flex min-h-screen flex-col bg-background text-foreground`}
         suppressHydrationWarning
       >
         <NextIntlClientProvider>

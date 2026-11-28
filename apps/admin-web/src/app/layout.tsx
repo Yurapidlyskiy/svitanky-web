@@ -4,12 +4,8 @@ import localFont from 'next/font/local';
 import '@/shared/styles/globals.css';
 
 const geistSans = localFont({
-  src: '../shared/fonts/GeistVF.woff',
+  src: '../shared/fonts/Geist-Variable.woff2',
   variable: '--font-geist-sans',
-});
-const geistMono = localFont({
-  src: '../shared/fonts/GeistMonoVF.woff',
-  variable: '--font-geist-mono',
 });
 
 export const metadata: Metadata = {
@@ -26,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="uk">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased flex min-h-svh flex-col bg-background text-foreground`}
+        className={`${geistSans.variable} font-sans antialiased flex min-h-svh flex-col bg-background text-foreground`}
         suppressHydrationWarning
       >
         {children}
