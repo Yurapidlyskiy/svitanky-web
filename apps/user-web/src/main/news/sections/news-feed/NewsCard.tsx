@@ -8,10 +8,9 @@ import type { NewsItem } from './types';
 
 type NewsCardProps = {
   item: NewsItem;
-  priority?: boolean;
 };
 
-export function NewsCard({ item, priority = false }: NewsCardProps) {
+export function NewsCard({ item }: NewsCardProps) {
   const t = useTranslations('news.feed');
 
   return (
@@ -21,7 +20,6 @@ export function NewsCard({ item, priority = false }: NewsCardProps) {
           alt={item.image.alt}
           className="object-cover"
           fill
-          priority={priority}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           src={item.image.src}
         />

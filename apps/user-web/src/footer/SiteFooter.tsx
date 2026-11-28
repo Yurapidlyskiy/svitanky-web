@@ -7,6 +7,7 @@ import { Link } from '@/shared/i18n/navigation';
 import { FooterContacts } from './FooterContacts';
 import { FooterLinkColumn } from './FooterLinkColumn';
 import { FooterSocials } from './FooterSocials';
+import { LOGO } from './logo';
 import { footerNavigation, legalNavigation } from './navigation';
 
 export function SiteFooter() {
@@ -21,13 +22,7 @@ export function SiteFooter() {
             className="rounded-sm transition-opacity duration-200 ease-out hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber"
             href={ROUTES.home}
           >
-            <Image
-              alt={t('logoAlt')}
-              className="h-auto w-[180px]"
-              height={323}
-              src="/assets/brand/logos/LogoMainYell&White.png"
-              width={1121}
-            />
+            <Image alt={t('logoAlt')} className="h-auto w-[180px]" src={LOGO} />
           </Link>
         </div>
 

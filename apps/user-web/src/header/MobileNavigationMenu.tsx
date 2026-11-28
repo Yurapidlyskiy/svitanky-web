@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { ROUTES } from '@/shared/config/routes';
 import { Link } from '@/shared/i18n/navigation';
 
+import { LOGO } from './logo';
 import { MobileLanguageSwitcher } from './MobileLanguageSwitcher';
 import { headerActions, primaryNavigation } from './navigation';
 
@@ -61,13 +62,7 @@ export function MobileNavigationMenu() {
           href={ROUTES.home}
           onClick={closeMenu}
         >
-          <Image
-            alt={t('logoAlt')}
-            className="h-auto w-[148px] sm:w-[172px]"
-            height={323}
-            src="/assets/brand/logos/LogoMainYell&Blue.png"
-            width={1121}
-          />
+          <Image alt={t('logoAlt')} className="h-auto w-[148px] sm:w-[172px]" src={LOGO} />
         </Link>
         <button
           aria-label={t('mobile.close')}

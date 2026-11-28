@@ -6,12 +6,10 @@ import { DirectionCard } from './DirectionCard';
 
 type DirectionListProps = {
   className?: string;
-  /** Load the first photo eagerly — only when the list is near the top of the page. */
-  priorityFirst?: boolean;
 };
 
 /** The three direction cards, photos alternating sides. */
-export function DirectionList({ className = '', priorityFirst = false }: DirectionListProps) {
+export function DirectionList({ className = '' }: DirectionListProps) {
   const t = useTranslations('common.directions');
 
   return (
@@ -23,7 +21,6 @@ export function DirectionList({ className = '', priorityFirst = false }: Directi
           description={t(`items.${id}.description`)}
           image={{ alt: t(`items.${id}.imageAlt`), src: image }}
           imageSide={index % 2 === 0 ? 'left' : 'right'}
-          priority={priorityFirst && index === 0}
           title={t(`items.${id}.title`)}
         />
       ))}

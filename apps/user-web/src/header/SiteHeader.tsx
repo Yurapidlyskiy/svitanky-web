@@ -5,6 +5,7 @@ import { ROUTES } from '@/shared/config/routes';
 import { Link } from '@/shared/i18n/navigation';
 
 import { HeaderActions } from './HeaderActions';
+import { LOGO } from './logo';
 import { MobileNavigationMenu } from './MobileNavigationMenu';
 import { PrimaryNavigation } from './PrimaryNavigation';
 
@@ -22,10 +23,9 @@ export function SiteHeader() {
           <Image
             alt={t('logoAlt')}
             className="h-auto w-[148px] transition-opacity duration-200 ease-out group-hover:opacity-85 sm:w-[172px]"
-            height={323}
-            priority
-            src="/assets/brand/logos/LogoMainYell&Blue.png"
-            width={1121}
+            // In view on load but never the LCP element: fetch it now, without a preload.
+            loading="eager"
+            src={LOGO}
           />
         </Link>
         <div className="hidden min-w-0 flex-1 justify-center lg:flex">

@@ -15,7 +15,6 @@ type DirectionCardProps = {
   imageFocalPoint?: DirectionFocalPoint;
   imageSide?: 'left' | 'right';
   order: string;
-  priority?: boolean;
   title: string;
 };
 
@@ -34,7 +33,6 @@ export function DirectionCard({
   imageFocalPoint = 'center',
   imageSide = 'left',
   order,
-  priority = false,
   title,
 }: DirectionCardProps) {
   const t = useTranslations('common.directions');
@@ -50,7 +48,6 @@ export function DirectionCard({
           alt={image.alt}
           className={`object-cover ${imageFocalPoint === 'upper' ? 'object-[center_34%]' : 'object-center'}`}
           fill
-          priority={priority}
           sizes="(min-width: 1024px) 50vw, 100vw"
           src={image.src}
         />

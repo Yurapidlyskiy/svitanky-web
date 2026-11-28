@@ -53,7 +53,6 @@ export function AboutSlider() {
                   alt={t(`slides.${slide.id}`)}
                   className="pointer-events-none object-cover"
                   fill
-                  priority={index === 0}
                   sizes="(min-width: 1024px) 640px, 100vw"
                   src={slide.src}
                 />

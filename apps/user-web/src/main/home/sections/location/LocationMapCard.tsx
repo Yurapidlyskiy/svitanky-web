@@ -11,10 +11,10 @@ export function LocationMapCard() {
         <Image
           alt={t('mapAlt', { city })}
           className="h-auto w-full"
-          height={1664}
+          height={1086}
           sizes="(min-width: 1024px) 45vw, 100vw"
           src="/assets/images/home/location/verh.png"
-          width={2588}
+          width={1448}
         />
 
         <div

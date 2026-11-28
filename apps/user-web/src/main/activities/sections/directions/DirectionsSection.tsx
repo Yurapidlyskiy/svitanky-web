@@ -16,7 +16,7 @@ export function DirectionsSection() {
         {t('title')}
       </SectionHeading>
 
-      <DirectionList className="mx-auto mt-12 max-w-6xl sm:mt-14" priorityFirst />
+      <DirectionList className="mx-auto mt-12 max-w-6xl sm:mt-14" />
     </Section>
   );
 }

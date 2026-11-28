@@ -51,6 +51,7 @@ export function ConsentField({ error, id, onCheckedChange }: ConsentFieldProps) 
           />
           <div className="absolute inset-0 rounded border border-brand-sky-pale bg-white peer-checked:border-amber-400 peer-checked:bg-amber-400 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-navy"></div>
           <svg
+            aria-hidden="true"
             className="relative z-10 hidden size-3.5 text-white peer-checked:block"
             fill="none"
             stroke="currentColor"

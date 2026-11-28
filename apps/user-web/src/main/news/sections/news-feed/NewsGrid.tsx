@@ -21,8 +21,8 @@ export function NewsGrid({ items, loadFailed }: NewsGridProps) {
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-      {items.map((item, index) => (
-        <NewsCard item={item} key={item.id} priority={index < 3} />
+      {items.map((item) => (
+        <NewsCard item={item} key={item.id} />
       ))}
     </div>
   );

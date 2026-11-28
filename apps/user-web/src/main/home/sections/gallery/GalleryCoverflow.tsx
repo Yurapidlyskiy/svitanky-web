@@ -74,7 +74,6 @@ export function GalleryCoverflow() {
                 alt={t(`slides.${slide.id}`)}
                 className="pointer-events-none object-cover"
                 fill
-                priority={index === 0}
                 sizes="(min-width: 1024px) 680px, (min-width: 640px) 62vw, 80vw"
                 src={slide.src}
               />
