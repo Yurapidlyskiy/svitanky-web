@@ -3,32 +3,30 @@ import { useTranslations } from 'next-intl';
 import { Section, SectionHeading } from '@/shared/ui';
 
 import { JOURNEY_MILESTONES } from './content';
-import { JourneyLine } from './JourneyLine';
-import { JourneyNode } from './JourneyNode';
+import { JourneyRow } from './JourneyRow';
+import { JourneyTimeline } from './JourneyTimeline';
 
 export function JourneySection() {
   const t = useTranslations('about.journey');
 
   return (
-    <Section aria-label={t('title')} className="py-20 lg:py-28" id="journey">
+    <Section aria-label={t('title')} className="py-16 md:py-24 lg:py-28" id="journey">
       <SectionHeading lede={t('lede')} tone="navy">
         {t('title')}
       </SectionHeading>
 
-      <div className="relative mx-auto mt-14 flex max-w-5xl flex-col gap-10 lg:mt-24 lg:flex-row lg:gap-6">
-        <JourneyLine orientation="vertical" />
-        <JourneyLine orientation="horizontal" />
-
+      <JourneyTimeline>
         {JOURNEY_MILESTONES.map((milestone, index) => (
-          <JourneyNode
-            delayMs={index * 150}
+          <JourneyRow
             description={t(`milestones.${milestone.id}.description`)}
             isCurrent={'isCurrent' in milestone}
             key={milestone.id}
+            side={index % 2 === 0 ? 'right' : 'left'}
+            title={t(`milestones.${milestone.id}.title`)}
             year={t(`milestones.${milestone.id}.year`)}
           />
         ))}
-      </div>
+      </JourneyTimeline>
     </Section>
   );
 }

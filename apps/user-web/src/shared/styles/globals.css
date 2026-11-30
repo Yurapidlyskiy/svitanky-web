@@ -115,31 +115,8 @@ section[id] {
   animation: sun-pulse 5s ease-in-out infinite;
 }
 
-/* Journey timeline: the connecting line grows from the left once revealed. */
-.journey-line {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.journey-line.is-visible {
-  transform: scaleX(1);
-}
-
-.journey-line-vertical {
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.journey-line-vertical.is-visible {
-  transform: scaleY(1);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal,
-  .journey-line,
-  .journey-line-vertical {
+  .scroll-reveal {
     transition: none;
     transform: none;
     opacity: 1;
