@@ -1,11 +1,10 @@
 import { useTranslations } from 'next-intl';
 
-import { PageHero, StatsBar } from '@/shared/ui';
+import { PageHero, StatsBar, SunEmblem } from '@/shared/ui';
 
 import { HERO_FOCUS, HERO_IMAGE } from './content';
 import { HeroLede } from './HeroLede';
 import { HeroTitle } from './HeroTitle';
-import { SunEmblem } from './SunEmblem';
 import { useHeroStats } from './useHeroStats';
 
 export function HeroSection() {

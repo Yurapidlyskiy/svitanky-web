@@ -86,6 +86,17 @@ section[id] {
   transform: translateY(0);
 }
 
+/* Side variants (timeline cards and photos): from md up they slide in sideways. */
+@media (min-width: 48rem) {
+  .scroll-reveal.reveal-from-left:not(.is-visible) {
+    transform: translateX(-48px);
+  }
+
+  .scroll-reveal.reveal-from-right:not(.is-visible) {
+    transform: translateX(48px);
+  }
+}
+
 @keyframes sun-spin {
   to {
     transform: rotate(360deg);
@@ -116,7 +127,9 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
+  .scroll-reveal,
+  .scroll-reveal.reveal-from-left:not(.is-visible),
+  .scroll-reveal.reveal-from-right:not(.is-visible) {
     transition: none;
     transform: none;
     opacity: 1;
