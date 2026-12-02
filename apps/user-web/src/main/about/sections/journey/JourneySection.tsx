@@ -14,16 +14,12 @@ export function JourneySection() {
     const key = `milestones.${milestone.id}` as const;
 
     return {
-      image:
-        'image' in milestone
-          ? { alt: t(`${key}.imageAlt` as never), src: milestone.image }
-          : undefined,
+      image: { alt: t(`${key}.imageAlt`), src: milestone.image },
       isCurrent: 'isCurrent' in milestone,
       story: Array.from({ length: milestone.storyParagraphs }, (_, index) =>
         t(`${key}.story.p${index + 1}` as never)
       ),
       summary: t(`${key}.summary`),
-      title: t(`${key}.title`),
       year: t(`${key}.year`),
     };
   });

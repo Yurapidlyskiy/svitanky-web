@@ -40,14 +40,12 @@ export function JourneyRow({ milestone, side }: JourneyRowProps) {
         <JourneyCard milestone={milestone} />
       </Reveal>
 
-      {milestone.image ? (
-        <Reveal
-          className={`col-start-2 md:row-start-1 ${photoColumn} ${SLIDE[OPPOSITE[side]]}`}
-          delayMs={150}
-        >
-          <JourneyPhoto alt={milestone.image.alt} side={side} src={milestone.image.src} />
-        </Reveal>
-      ) : null}
+      <Reveal
+        className={`col-start-2 md:row-start-1 ${photoColumn} ${SLIDE[OPPOSITE[side]]}`}
+        delayMs={150}
+      >
+        <JourneyPhoto alt={milestone.image.alt} side={side} src={milestone.image.src} />
+      </Reveal>
     </li>
   );
 }
