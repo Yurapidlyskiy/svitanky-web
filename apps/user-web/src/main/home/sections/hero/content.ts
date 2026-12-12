@@ -1,5 +1,48 @@
-import heroImage from '../../../../../public/assets/images/home/hero/header-bg.webp';
+import type { StaticImageData } from 'next/image';
 
-export const HERO_IMAGE = heroImage;
+import campfire from '../../../../../public/assets/images/home/hero/campfire.jpg';
+import candles from '../../../../../public/assets/images/home/hero/candles.jpg';
+import church from '../../../../../public/assets/images/home/hero/church.jpg';
+import hug from '../../../../../public/assets/images/home/hero/hug.jpg';
+import lineup from '../../../../../public/assets/images/home/hero/lineup.jpg';
+import mountains from '../../../../../public/assets/images/home/hero/mountains.jpg';
+import selfie from '../../../../../public/assets/images/home/hero/selfie.jpg';
 
-export const HERO_FOCUS = { mobile: '74% center', desktop: '75% 80%' };
+type Photo = { src: StaticImageData; position?: string };
+
+const PHOTOS = {
+  campfire: { src: campfire },
+  candles: { src: candles },
+  church: { src: church },
+  // Portrait: keep the faces in the landscape crop.
+  hug: { position: '50% 25%', src: hug },
+  lineup: { src: lineup },
+  mountains: { src: mountains },
+  selfie: { src: selfie },
+} satisfies Record<string, Photo>;
+
+type PhotoName = keyof typeof PHOTOS;
+
+/** The fixed stage the collage is drawn on; it is centred and cropped, never scaled. */
+export const HERO_STAGE = { height: 760, width: 1440 };
+
+export const HERO_TILE = { height: 180, width: 240 };
+
+/**
+ * Six columns framing the empty centre where the text sits; the outer two run off the
+ * stage on purpose. Each column is `left` plus its tiles as [photo, top], in stage px.
+ */
+const COLUMNS: { left: number; tiles: [PhotoName, number][] }[] = [
+  { left: -90, tiles: [['church', 151], ['candles', 367], ['lineup', 585]] },
+  { left: 186, tiles: [['mountains', 39], ['hug', 257], ['campfire', 475], ['selfie', 693]] },
+  { left: 462, tiles: [['lineup', 3], ['church', 658]] },
+  { left: 738, tiles: [['selfie', 3], ['mountains', 658]] },
+  { left: 1014, tiles: [['campfire', 39], ['lineup', 257], ['hug', 475], ['candles', 693]] },
+  { left: 1290, tiles: [['mountains', 151], ['selfie', 367], ['church', 585]] },
+];
+
+export type HeroTile = Photo & { id: string; left: number; top: number };
+
+export const HERO_TILES: HeroTile[] = COLUMNS.flatMap(({ left, tiles }) =>
+  tiles.map(([name, top]) => ({ ...PHOTOS[name], id: `${name}-${left}-${top}`, left, top }))
+);

@@ -39,6 +39,8 @@
 
 :root {
   --site-header-height: 6.25rem;
+  /* The transparent home header: 18px padding around a 48px row. */
+  --home-header-height: 5.25rem;
 }
 
 html {

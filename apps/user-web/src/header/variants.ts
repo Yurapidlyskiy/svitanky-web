@@ -17,7 +17,7 @@ export const HEADER_CLASSES = {
   },
   inner: {
     default: 'flex h-full items-center gap-3 px-5 sm:px-8 lg:gap-4 lg:px-12 xl:px-[100px]',
-    home: 'mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-8 py-[18px]',
+    home: 'mx-auto flex h-(--home-header-height) max-w-[1240px] items-center justify-between gap-6 px-8 py-[18px]',
   },
   logoLink: {
     default:
