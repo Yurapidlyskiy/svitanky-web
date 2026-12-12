@@ -75,12 +75,6 @@ section[id] {
   );
 }
 
-.hero-title {
-  font-family: var(--font-nunito), ui-rounded, var(--font-geist-sans), sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.055em;
-}
-
 @keyframes map-marker-pulse {
   0%,
   100% {
