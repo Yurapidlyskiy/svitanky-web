@@ -5,7 +5,7 @@ import { HeroSupportLink } from './HeroSupportLink';
 // Collage: centred in the frame's free middle, 460u below the hero's top, every size in
 // `--u`. Strips (`hero-bands`): in the flow between the two bands, fixed sizes.
 const LAYOUT =
-  'absolute top-[calc(460*var(--u))] left-1/2 flex w-[calc(480*var(--u))] -translate-1/2 flex-col items-center gap-[calc(20*var(--u))] text-center ' +
+  'pointer-events-auto absolute top-[calc(460*var(--u))] left-1/2 flex w-[calc(480*var(--u))] -translate-1/2 flex-col items-center gap-[calc(20*var(--u))] text-center ' +
   'hero-bands:static hero-bands:mx-auto hero-bands:w-auto hero-bands:max-w-[480px] hero-bands:flex-none hero-bands:translate-none hero-bands:gap-5 hero-bands:px-6 hero-bands:py-8 ' +
   'hero-phone:px-5 hero-phone:py-6';
 

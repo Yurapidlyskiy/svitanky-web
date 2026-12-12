@@ -16,7 +16,9 @@ type HeroStripProps = {
 // instead: the top one crops its outer row at the top, the bottom one at the bottom.
 const BAND = {
   bottom: 'mb-[calc(-1*var(--arc-h))] flex-[1_1_var(--arc-h)] justify-start',
-  top: 'flex-[1_1_0] justify-end overflow-hidden',
+  // `hero-strip-top`: clipped at its own top edge; while a photo is lifted on hover it
+  // opens 12px higher, so the photo stays whole (globals.css).
+  top: 'hero-strip-top flex-[1_1_0] justify-end [clip-path:inset(0_-100vw_0)]',
 };
 
 // `--tile-h` is set on each row, inside the band — a size container — so `cqh`/`cqw` are
@@ -56,7 +58,7 @@ export function HeroStrip({ position, rows }: HeroStripProps) {
           {row.map((photo) => (
             <Image
               alt=""
-              className="h-full w-[calc(var(--tile-h)*4/3)] flex-none rounded-[14px] bg-pill-ring object-cover hero-phone:rounded-[12px]"
+              className="hero-tile pointer-events-auto h-full w-[calc(var(--tile-h)*4/3)] flex-none rounded-[14px] bg-pill-ring object-cover hero-phone:rounded-[12px]"
               height={150}
               key={photo.id}
               loading="eager"

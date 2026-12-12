@@ -32,7 +32,8 @@ export function HeroSection() {
           <div className={`absolute inset-0 ${UNIT}`}>
             <HeroCollage />
 
-            <div className="absolute inset-0 flex flex-col pt-6 hero-phone:pt-4">
+            {/* Lets the pointer through to the frame; the copy and the strip photos take it back. */}
+            <div className="pointer-events-none absolute inset-0 flex flex-col pt-6 hero-phone:pt-4">
               <HeroStrip position="top" rows={HERO_STRIPS.top} />
               <HeroCopy />
               <HeroStrip position="bottom" rows={HERO_STRIPS.bottom} />

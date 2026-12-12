@@ -21,7 +21,7 @@ export function HeroCollage() {
           <Image
             alt=""
             // Sized by class: preflight's `height: auto` would let a portrait photo grow.
-            className="absolute top-[calc(var(--y)*var(--u))] left-[calc(var(--x)*var(--u))] h-[calc(180*var(--u))] w-[calc(240*var(--u))] rounded-[14px] bg-pill-ring object-cover"
+            className="hero-tile absolute top-[calc(var(--y)*var(--u))] left-[calc(var(--x)*var(--u))] h-[calc(180*var(--u))] w-[calc(240*var(--u))] rounded-[14px] bg-pill-ring object-cover"
             height={HERO_TILE.height}
             key={tile.id}
             loading="eager"

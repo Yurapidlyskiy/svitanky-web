@@ -166,6 +166,36 @@ section[id] {
   animation: sun-pulse 5s ease-in-out infinite;
 }
 
+/* The home hero's photos lift a little under the mouse — no shadow, transform only. The
+   frame tiles are placed by left/top, so transform is free; no will-change on 50 tiles.
+   Only with a mouse and without reduced motion: otherwise nothing moves at all. The top
+   strip opens its clip 12px upwards while one of its photos is lifted, then closes it as
+   the photo settles, so at rest it crops exactly as before. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-tile,
+  .hero-strip-top {
+    transition-duration: 0.55s;
+    transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .hero-tile {
+    transition-property: transform;
+  }
+
+  .hero-strip-top {
+    transition-property: clip-path;
+  }
+
+  .hero-tile:hover {
+    z-index: 1;
+    transform: translateY(-6px) scale(1.03);
+  }
+
+  .hero-strip-top:has(.hero-tile:hover) {
+    clip-path: inset(-12px -100vw 0);
+  }
+}
+
 /* The home hero's support link — "the sun rises" (main/home/sections/hero/HeroSupportLink).
    Every size follows the circle's diameter `--ic`; the text–circle gap is half of it, so
    the turning rays never reach the label. Hover only where there is a mouse; the press
