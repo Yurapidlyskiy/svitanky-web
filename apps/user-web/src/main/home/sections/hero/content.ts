@@ -51,3 +51,24 @@ export type HeroTile = Photo & { id: string; left: number; top: number };
 export const HERO_TILES: HeroTile[] = COLUMNS.flatMap(({ left, tiles }) =>
   tiles.map(([name, top]) => ({ ...PHOTOS[name], id: `${name}-${left}-${top}`, left, top }))
 );
+
+export type HeroStripPhoto = Photo & { id: string };
+
+function strip(rows: PhotoName[][]): HeroStripPhoto[][] {
+  return rows.map((row, r) => row.map((name, i) => ({ ...PHOTOS[name], id: `${name}-${r}-${i}` })));
+}
+
+/**
+ * Below 900px the frame does not fit: rows of photos above and below the copy instead.
+ * Neighbouring rows hold 4 and 3 photos, so centring them offsets them like bricks.
+ */
+export const HERO_STRIPS = {
+  bottom: strip([
+    ['selfie', 'candles', 'church'],
+    ['hug', 'lineup', 'mountains', 'campfire'],
+  ]),
+  top: strip([
+    ['mountains', 'campfire', 'lineup', 'selfie'],
+    ['hug', 'church', 'candles'],
+  ]),
+};

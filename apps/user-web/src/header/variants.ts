@@ -18,12 +18,18 @@ export const HEADER_CLASSES = {
   },
   inner: {
     default: 'flex h-full items-center gap-3 px-5 sm:px-8 lg:gap-4 lg:px-12 xl:px-[100px]',
-    home: 'mx-auto flex h-(--home-header-height) max-w-[calc(1240px*var(--s))] items-center justify-between gap-6 px-8 py-[18px]',
+    home: 'mx-auto flex h-(--home-header-height) max-w-[calc(1240px*var(--s))] items-center justify-between gap-6 px-8 py-[18px] max-[600px]:px-4 max-[600px]:py-3.5',
   },
   logoLink: {
     default:
       'group shrink-0 rounded-sm transition-transform duration-200 ease-out hover:scale-[1.03] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700',
     home: 'shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue',
+  },
+  logo: {
+    default:
+      'h-auto w-[148px] transition-opacity duration-200 ease-out group-hover:opacity-85 sm:w-[172px]',
+    // Phones: the wordmark comes down to about 14px.
+    home: 'h-auto w-[132px] min-[600px]:w-[172px]',
   },
   navSlot: {
     default: 'hidden min-w-0 flex-1 justify-center lg:flex',

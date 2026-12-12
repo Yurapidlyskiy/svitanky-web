@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import { HERO_PHOTO_SIZES, HERO_TILE, HERO_TILES } from './content';
 
 /**
- * The decorative photo frame: a 1440×760 stage scaled by `--s`, centred on the hero and
+ * The decorative photo frame, from 900px: a 1440×760 stage scaled by `--s`, centred and
  * cropped at the sides; it starts 40·s px below the header and runs 40·s px past the
  * hero's bottom edge, which clips it. Tile coordinates are stage px, multiplied in CSS.
  *
@@ -17,7 +17,7 @@ export function HeroCollage() {
   return (
     <div
       aria-hidden="true"
-      className="absolute top-[calc(40px*var(--s))] left-1/2 h-full w-[calc(1440px*var(--s))] -translate-x-1/2"
+      className="absolute top-[calc(40px*var(--s))] left-1/2 hidden h-full min-[900px]:block w-[calc(1440px*var(--s))] -translate-x-1/2"
     >
       {HERO_TILES.map((tile) => (
         <Image

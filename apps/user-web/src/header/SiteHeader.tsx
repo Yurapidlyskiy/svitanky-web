@@ -25,11 +25,7 @@ export function SiteHeader() {
         <Link aria-label={t('homeLink')} className={C.logoLink[variant]} href={ROUTES.home}>
           <Image
             alt={t('logoAlt')}
-            className={`h-auto w-[148px] sm:w-[172px] ${
-              variant === 'default'
-                ? 'transition-opacity duration-200 ease-out group-hover:opacity-85'
-                : ''
-            }`}
+            className={C.logo[variant]}
             // In view on load but never the LCP element: fetch it now, without a preload.
             loading="eager"
             src={LOGO}

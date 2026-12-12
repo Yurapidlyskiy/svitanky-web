@@ -63,6 +63,13 @@
   }
 }
 
+/* The phone home header: 14px padding around a 44px row. */
+@media (width < 600px) {
+  :root {
+    --home-header-height: 4.5rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
