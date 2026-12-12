@@ -3,12 +3,8 @@
 /* The home hero is a size container named `hero`: its layout follows the hero's own box,
    not the window. Photo strips replace the collage when the hero is narrow or tall;
    registered in this order so each later variant wins over the ones above it. */
-@custom-variant hero-bands (@container hero (max-width: 899px) or (max-aspect-ratio: 4/5));
+@custom-variant hero-bands (@container hero (max-width: 599px) or (max-aspect-ratio: 4/5));
 @custom-variant hero-phone (@container hero (max-width: 599px));
-/* A short hero (landscape phones, low windows): two whole rows above the copy would push
-   the copy out of the first screen, so the top band drops to one row, then to none. */
-@custom-variant hero-short (@container hero ((min-width: 600px) and (max-height: 704px)) or ((max-width: 599px) and (max-height: 619px)));
-@custom-variant hero-shorter (@container hero (min-width: 600px) and (max-height: 534px));
 
 @theme inline {
   --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;

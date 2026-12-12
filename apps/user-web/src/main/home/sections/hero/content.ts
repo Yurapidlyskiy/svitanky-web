@@ -31,7 +31,7 @@ export const HERO_TILE = { height: 180, width: 240 };
  * `sizes` and the pixel ratio, not from the rendered box, so the collage and the strips
  * resolve to the same URL and each photo downloads once.
  */
-export const HERO_PHOTO_SIZES = '300px';
+export const HERO_PHOTO_SIZES = '(max-width: 599px) 150px, 360px';
 
 /**
  * The collage, in stage units (`--u`). The stage hangs from the top of the hero, 80u down,
@@ -149,21 +149,19 @@ function strip(rows: PhotoName[][]): HeroStripPhoto[][] {
 }
 
 /**
- * When the hero is narrow or tall the frame does not fit: bands of photo rows above and
- * below the copy instead, hung from the top like the frame. The top band is two whole
- * rows under the menu; the bottom band runs from the copy past the first screen, into the
- * zone the next section's arc covers. Rows alternate 6 / 5 photos — wider than any
- * tablet — so centring them offsets them like bricks.
+ * When the hero is narrow (a phone) or portrait the frame does not fit: two bands of two
+ * photo rows, above and below the copy. The outer rows (under the menu, at the bottom)
+ * hold 6 photos and run off both edges; the inner rows, next to the copy, hold 3 whole
+ * photos — centred, the two counts offset by half a photo, like bricks. The photos scale
+ * with the band's height: a taller screen gets bigger photos, never more rows.
  */
 export const HERO_STRIPS = {
   bottom: strip([
-    ['campfire', 'selfie', 'candles', 'church', 'lineup'],
-    ['lineup', 'hug', 'lineup', 'mountains', 'campfire', 'selfie'],
-    ['church', 'selfie', 'candles', 'church', 'mountains'],
-    ['mountains', 'campfire', 'mountains', 'selfie', 'hug', 'church'],
+    ['selfie', 'candles', 'church'],
+    ['lineup', 'hug', 'campfire', 'mountains', 'selfie', 'candles'],
   ]),
   top: strip([
     ['church', 'mountains', 'campfire', 'lineup', 'selfie', 'hug'],
-    ['candles', 'hug', 'church', 'candles', 'mountains'],
+    ['hug', 'church', 'candles'],
   ]),
 };
