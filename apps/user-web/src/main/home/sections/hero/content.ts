@@ -23,27 +23,117 @@ const PHOTOS = {
 
 type PhotoName = keyof typeof PHOTOS;
 
-/** A tile's intrinsic size at `--s: 1` (CSS scales it); the stage is 1440×760. */
+/** A tile's size in stage units; CSS multiplies it by `--u`. */
 export const HERO_TILE = { height: 180, width: 240 };
 
 /**
- * One `sizes` for every photo in the section — the largest tile, 240·1.25. The browser
- * picks a srcset entry from `sizes` and the pixel ratio, not from the rendered box, so the
- * collage and the strips resolve to the same URL and each photo downloads once.
+ * One `sizes` for every photo in the section. The browser picks a srcset entry from
+ * `sizes` and the pixel ratio, not from the rendered box, so the collage and the strips
+ * resolve to the same URL and each photo downloads once.
  */
 export const HERO_PHOTO_SIZES = '300px';
 
 /**
- * Six columns framing the empty centre where the text sits; the outer two run off the
- * stage on purpose. Each column is `left` plus its tiles as [photo, top], in stage px.
+ * The collage, in stage units (`--u`). The stage hangs from the top of the hero, 80u down,
+ * so the first photos sit 43u under the menu, whole; the bottom and the sides are what the
+ * screen crops. Columns 462 and 738 leave y 181–399 empty — the free middle, centred at
+ * y 380 (460u from the hero's top), where the copy sits. The outer columns fill monitors
+ * up to 3440px wide, the lowest rows fill tall screens. No photo sits next to itself.
+ * Each column is `left` plus its tiles as [photo, top].
  */
 const COLUMNS: { left: number; tiles: [PhotoName, number][] }[] = [
-  { left: -90, tiles: [['church', 151], ['candles', 367], ['lineup', 585]] },
-  { left: 186, tiles: [['mountains', 39], ['hug', 257], ['campfire', 475], ['selfie', 693]] },
-  { left: 462, tiles: [['lineup', 3], ['church', 658]] },
-  { left: 738, tiles: [['selfie', 3], ['mountains', 658]] },
-  { left: 1014, tiles: [['campfire', 39], ['lineup', 257], ['hug', 475], ['candles', 693]] },
-  { left: 1290, tiles: [['mountains', 151], ['selfie', 367], ['church', 585]] },
+  {
+    left: -642,
+    tiles: [
+      ['selfie', 111],
+      ['hug', 329],
+      ['church', 547],
+      ['candles', 765],
+    ],
+  },
+  {
+    left: -366,
+    tiles: [
+      ['candles', -1],
+      ['lineup', 217],
+      ['mountains', 435],
+      ['selfie', 653],
+      ['mountains', 871],
+    ],
+  },
+  {
+    left: -90,
+    tiles: [
+      ['church', 111],
+      ['candles', 329],
+      ['lineup', 547],
+      ['church', 765],
+    ],
+  },
+  {
+    left: 186,
+    tiles: [
+      ['mountains', -1],
+      ['hug', 217],
+      ['campfire', 435],
+      ['selfie', 653],
+      ['hug', 871],
+    ],
+  },
+  {
+    left: 462,
+    tiles: [
+      ['lineup', -37],
+      ['church', 618],
+      ['candles', 836],
+    ],
+  },
+  {
+    left: 738,
+    tiles: [
+      ['selfie', -37],
+      ['mountains', 618],
+      ['campfire', 836],
+    ],
+  },
+  {
+    left: 1014,
+    tiles: [
+      ['campfire', -1],
+      ['lineup', 217],
+      ['hug', 435],
+      ['candles', 653],
+      ['church', 871],
+    ],
+  },
+  {
+    left: 1290,
+    tiles: [
+      ['mountains', 111],
+      ['selfie', 329],
+      ['church', 547],
+      ['lineup', 765],
+    ],
+  },
+  {
+    left: 1566,
+    tiles: [
+      ['campfire', -1],
+      ['candles', 217],
+      ['hug', 435],
+      ['candles', 653],
+      ['campfire', 871],
+    ],
+  },
+  {
+    left: 1842,
+    tiles: [
+      ['lineup', 111],
+      ['campfire', 329],
+      ['church', 547],
+      ['hug', 765],
+    ],
+  },
 ];
 
 export type HeroTile = Photo & { id: string; left: number; top: number };
@@ -59,7 +149,8 @@ function strip(rows: PhotoName[][]): HeroStripPhoto[][] {
 }
 
 /**
- * Below 900px the frame does not fit: rows of photos above and below the copy instead.
+ * When the hero is narrow or tall the frame does not fit: rows of photos above and below
+ * the copy instead.
  * Neighbouring rows hold 4 and 3 photos, so centring them offsets them like bricks.
  */
 export const HERO_STRIPS = {

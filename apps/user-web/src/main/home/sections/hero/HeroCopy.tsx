@@ -2,19 +2,20 @@ import { useTranslations } from 'next-intl';
 
 import { HeroSupportLink } from './HeroSupportLink';
 
-// Below 900px the copy sits in the flow between the photo strips; from 900px it is
-// centred in the empty middle of the collage, every size scaled by `--s`.
+// Collage: centred in the frame's free middle, 460u below the hero's top, every size in
+// `--u`. Strips (`hero-bands`): in the flow between the two bands, fixed sizes.
 const LAYOUT =
-  'mx-auto flex w-full max-w-[480px] flex-col items-center gap-5 px-5 py-6 text-center min-[600px]:px-6 min-[600px]:py-8 ' +
-  'min-[900px]:absolute min-[900px]:top-[calc(460px*var(--s))] min-[900px]:left-1/2 min-[900px]:w-[calc(480px*var(--s))] min-[900px]:max-w-none min-[900px]:-translate-x-1/2 min-[900px]:-translate-y-1/2 min-[900px]:gap-[calc(20px*var(--s))] min-[900px]:p-0';
+  'absolute top-[calc(460*var(--u))] left-1/2 flex w-[calc(480*var(--u))] -translate-1/2 flex-col items-center gap-[calc(20*var(--u))] text-center ' +
+  'hero-bands:static hero-bands:mx-auto hero-bands:w-auto hero-bands:max-w-[480px] hero-bands:flex-none hero-bands:translate-none hero-bands:gap-5 hero-bands:px-6 hero-bands:py-8 ' +
+  'hero-phone:px-5 hero-phone:py-6';
 
-// Each line stays whole; `min()` keeps the phone size from overflowing a screen
-// narrower than ~360px.
+// Each line stays whole; on phones `min()` keeps the heading inside a hero narrower
+// than ~360px.
 const HEADING =
-  'text-[length:min(34px,9.4vw)] leading-[1.12] font-extrabold tracking-[-0.02em] whitespace-nowrap text-ink min-[600px]:text-[42px] min-[900px]:text-[length:calc(46px*var(--s))]';
+  'text-[length:calc(46*var(--u))] leading-[1.12] font-extrabold tracking-[-0.02em] whitespace-nowrap text-ink hero-bands:text-[42px] hero-phone:text-[length:min(34px,9.4cqw)]';
 
 const LEDE =
-  'text-[15px] leading-[1.65] font-medium text-ink-muted min-[900px]:text-[length:max(14px,calc(15px*var(--s)))]';
+  'text-[length:max(14px,calc(15*var(--u)))] leading-[1.65] font-medium text-ink-muted hero-bands:text-[15px]';
 
 /** Heading, lede and call to action. */
 export function HeroCopy() {

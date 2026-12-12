@@ -5,27 +5,36 @@ import { HeroCollage } from './HeroCollage';
 import { HeroCopy } from './HeroCopy';
 import { HeroStrip } from './HeroStrip';
 
+// `--u` is one stage unit. max(): the frame fills the hero's width and at least 800u of
+// its height, so no background shows at the sides or the bottom; min(): the hero stays
+// at least 640u tall, so the copy (centred at 460u) never runs off a wide, short screen.
+// cqw/cqh are the hero's own box (a size container): no header height, no JavaScript,
+// the layout is final straight from SSR.
+const UNIT = '[--u:clamp(0.7px,min(max(100cqw/1440,100cqh/800),100cqh/640),1.35px)]';
+
 /**
- * The home first screen. It slides up under the transparent home header (which is
- * absolutely positioned), so header and hero share one ground with no seam between them.
- * It ends exactly at the hero's bottom edge: the lowest photos are cut by it.
- *
- * From 900px: the collage frame, a fixed height scaled by `--s`, the copy in its centre.
- * Below: photo strips above and below the copy, all in the flow.
+ * The home first screen: header + hero fill exactly one screen (560px at the least).
+ * The section slides up under the transparent home header (absolutely positioned), so
+ * both share one ground; it ends at the hero's bottom edge, which crops the photos.
  */
 export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-title"
-      className={`${montserrat.variable} font-montserrat bg-home-hero mt-[calc(var(--site-header-height)*-1)] overflow-hidden`}
+      className={`${montserrat.variable} font-montserrat bg-home-hero mt-[calc(var(--site-header-height)*-1)] flex h-first-screen min-h-[560px] flex-col overflow-hidden`}
     >
-      <div className="h-(--home-header-height)" />
+      <div className="h-(--home-header-height) flex-none" />
 
-      <div className="relative flex flex-col pt-6 max-[600px]:pt-4 min-[900px]:block min-[900px]:h-[calc(760px*var(--s))] min-[900px]:pt-0">
-        <HeroCollage />
-        <HeroStrip rows={HERO_STRIPS.top} />
-        <HeroCopy />
-        <HeroStrip className="-mb-10" rows={HERO_STRIPS.bottom} />
+      <div className="relative min-h-0 flex-1 [container:hero/size]">
+        <div className={`absolute inset-0 ${UNIT}`}>
+          <HeroCollage />
+
+          <div className="absolute inset-0 flex flex-col pt-6 hero-phone:pt-4">
+            <HeroStrip position="top" rows={HERO_STRIPS.top} />
+            <HeroCopy />
+            <HeroStrip position="bottom" rows={HERO_STRIPS.bottom} />
+          </div>
+        </div>
       </div>
     </section>
   );

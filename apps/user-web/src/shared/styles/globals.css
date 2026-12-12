@@ -1,5 +1,11 @@
 @import '@project/common-ui/globals.css';
 
+/* The home hero is a size container named `hero`: its layout follows the hero's own box,
+   not the window. Photo strips replace the collage when the hero is narrow or tall;
+   registered in this order so `hero-phone` wins over `hero-bands`. */
+@custom-variant hero-bands (@container hero (max-width: 899px) or (max-aspect-ratio: 4/5));
+@custom-variant hero-phone (@container hero (max-width: 599px));
+
 @theme inline {
   --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -41,26 +47,6 @@
   --site-header-height: 6.25rem;
   /* The transparent home header: 18px padding around a 48px row. */
   --home-header-height: 5.25rem;
-  /* Scale of the home first screen (hero collage, its copy, the home header width). */
-  --s: 1;
-}
-
-@media (width >= 1800px) {
-  :root {
-    --s: 1.25;
-  }
-}
-
-@media (width < 1340px) {
-  :root {
-    --s: 0.9;
-  }
-}
-
-@media (width < 1150px) {
-  :root {
-    --s: 0.8;
-  }
 }
 
 /* The phone home header: 14px padding around a 44px row. */
@@ -90,6 +76,13 @@ section[id] {
 
 .site-page {
   padding-top: var(--site-header-height);
+}
+
+/* The home first screen fills the screen: svh stays put while mobile toolbars collapse
+   (dvh would make the page jump); vh is the fallback for browsers without svh. */
+@utility h-first-screen {
+  height: 100vh;
+  height: 100svh;
 }
 
 /* The home first screen's single ground, under the header and the photo collage. */

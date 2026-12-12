@@ -2,8 +2,8 @@ import type { HeaderVariant } from './useHeaderVariant';
 
 /**
  * Class names that differ between the two headers. The home header follows the hero
- * layout: Montserrat, the hero palette, a menu that collapses below 900px, a width scaled
- * by `--s`, the support button only from 1150px (below, the hero carries it), no motion.
+ * layout: Montserrat, the hero palette, a menu that collapses below 900px, 1240px wide
+ * (1540px from 1800px), the support button only from 1150px (below, the hero carries it), no motion.
  * The default header is the site-wide one, unchanged.
  */
 type VariantClasses = Record<HeaderVariant, string>;
@@ -18,7 +18,7 @@ export const HEADER_CLASSES = {
   },
   inner: {
     default: 'flex h-full items-center gap-3 px-5 sm:px-8 lg:gap-4 lg:px-12 xl:px-[100px]',
-    home: 'mx-auto flex h-(--home-header-height) max-w-[calc(1240px*var(--s))] items-center justify-between gap-6 px-8 py-[18px] max-[600px]:px-4 max-[600px]:py-3.5',
+    home: 'mx-auto flex h-(--home-header-height) max-w-[1240px] min-[1800px]:max-w-[1540px] items-center justify-between gap-6 px-8 py-[18px] max-[600px]:px-4 max-[600px]:py-3.5',
   },
   logoLink: {
     default:
