@@ -4,18 +4,17 @@ import { ROUTES } from '@/shared/config/routes';
 import { Link } from '@/shared/i18n/navigation';
 
 import { LanguageMenu } from './LanguageMenu';
-import type { HeaderVariant } from './useHeaderVariant';
 import { HEADER_CLASSES } from './variants';
 
-export function HeaderActions({ variant }: { variant: HeaderVariant }) {
+export function HeaderActions() {
   const t = useTranslations('header.actions');
 
   return (
-    <div className={HEADER_CLASSES.actions[variant]}>
-      <Link className={HEADER_CLASSES.support[variant]} href={ROUTES.support}>
+    <div className={HEADER_CLASSES.actions}>
+      <Link className={HEADER_CLASSES.support} href={ROUTES.support}>
         {t('support')}
       </Link>
-      <LanguageMenu variant={variant} />
+      <LanguageMenu />
     </div>
   );
 }

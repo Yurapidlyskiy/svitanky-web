@@ -12,31 +12,31 @@ import { LOGO } from './logo';
 import { MobileNavigationMenu } from './MobileNavigationMenu';
 import { PrimaryNavigation } from './PrimaryNavigation';
 import { useHeaderVariant } from './useHeaderVariant';
-import { HEADER_CLASSES as C } from './variants';
+import { FRAME_CLASSES, HEADER_CLASSES as C } from './variants';
 
-/** A client component only to pick the variant from the path; it holds no state. */
+/** A client component only to pick the frame from the path; it holds no state. */
 export function SiteHeader() {
   const t = useTranslations('header');
   const variant = useHeaderVariant();
 
   return (
-    <header className={`${montserrat.variable} ${C.frame[variant]}`} data-variant={variant}>
-      <div className={C.inner[variant]}>
-        <Link aria-label={t('homeLink')} className={C.logoLink[variant]} href={ROUTES.home}>
+    <header className={`${montserrat.variable} ${FRAME_CLASSES[variant]}`} data-variant={variant}>
+      <div className={C.inner}>
+        <Link aria-label={t('homeLink')} className={C.logoLink} href={ROUTES.home}>
           <Image
             alt={t('logoAlt')}
-            className={C.logo[variant]}
+            className={C.logo}
             // In view on load but never the LCP element: fetch it now, without a preload.
             loading="eager"
             src={LOGO}
           />
         </Link>
-        <div className={C.navSlot[variant]}>
-          <PrimaryNavigation variant={variant} />
+        <div className={C.navSlot}>
+          <PrimaryNavigation />
         </div>
-        <div className={C.actionsSlot[variant]}>
-          <HeaderActions variant={variant} />
-          <MobileNavigationMenu variant={variant} />
+        <div className={C.actionsSlot}>
+          <HeaderActions />
+          <MobileNavigationMenu />
         </div>
       </div>
     </header>

@@ -4,8 +4,9 @@ import { usePathname } from '@/shared/i18n/navigation';
 export type HeaderVariant = 'default' | 'home';
 
 /**
- * The home page wears a transparent header that sits on the hero's ground and scrolls
- * away with it; every other page keeps the fixed, opaque one.
+ * The header looks the same everywhere; only its frame differs. On the home page it is
+ * transparent, sits on the hero's ground and scrolls away with it; on every other page
+ * it is fixed and opaque.
  */
 export function useHeaderVariant(): HeaderVariant {
   return usePathname() === ROUTES.home ? 'home' : 'default';

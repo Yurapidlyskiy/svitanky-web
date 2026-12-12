@@ -26,7 +26,7 @@ export function HeroSection() {
       className={`${montserrat.variable} font-montserrat mt-[calc(var(--site-header-height)*-1)] overflow-hidden bg-brand-sky-wash pb-(--arc-h)`}
     >
       <div className="bg-home-hero flex h-first-screen min-h-[560px] flex-col">
-        <div className="h-(--home-header-height) flex-none" />
+        <div className="h-(--site-header-height) flex-none" />
 
         <div className="relative min-h-0 flex-1 [container:hero/size]">
           <div className={`absolute inset-0 ${UNIT}`}>

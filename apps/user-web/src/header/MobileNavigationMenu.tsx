@@ -5,11 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { MobileMenuDialog } from './MobileMenuDialog';
-import type { HeaderVariant } from './useHeaderVariant';
 import { HEADER_CLASSES } from './variants';
 
 /** The burger button and the open/close behaviour of the full-screen menu. */
-export function MobileNavigationMenu({ variant }: { variant: HeaderVariant }) {
+export function MobileNavigationMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const t = useTranslations('header.mobile');
@@ -42,24 +41,21 @@ export function MobileNavigationMenu({ variant }: { variant: HeaderVariant }) {
     openButtonRef.current?.focus();
   }
 
-  // The home first screen is static, so its menu appears without the fade.
-  const dialogClassName = `${HEADER_CLASSES.dialogBreakpoint[variant]} ${
-    variant === 'default' ? 'animate-in fade-in-0 duration-200' : ''
-  }`;
+  const dialogClassName = `${HEADER_CLASSES.dialogBreakpoint} motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-200`;
 
   return (
     <>
       <button
         aria-expanded={isOpen}
         aria-label={t('open')}
-        className={HEADER_CLASSES.burger[variant]}
+        className={HEADER_CLASSES.burger}
         onClick={() => setIsOpen(true)}
         ref={openButtonRef}
         type="button"
       >
         <svg
           aria-hidden="true"
-          className={variant === 'home' ? 'size-6' : 'size-7'}
+          className="size-6"
           fill="none"
           stroke="currentColor"
           strokeLinecap="round"
