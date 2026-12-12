@@ -15,24 +15,28 @@ const UNIT = '[--u:clamp(0.7px,min(max(100cqw/1440,100cqh/800),100cqh/640),1.35p
 /**
  * The home first screen: header + hero fill exactly one screen (560px at the least).
  * The section slides up under the transparent home header (absolutely positioned), so
- * both share one ground; it ends at the hero's bottom edge, which crops the photos.
+ * both share one ground. Below the first screen it runs on for `--arc-h` more, where the
+ * photos continue under the about section's arc; the section crops them there. The
+ * gradient is on the first-screen box, so the taller section does not move it.
  */
 export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-title"
-      className={`${montserrat.variable} font-montserrat bg-home-hero mt-[calc(var(--site-header-height)*-1)] flex h-first-screen min-h-[560px] flex-col overflow-hidden`}
+      className={`${montserrat.variable} font-montserrat mt-[calc(var(--site-header-height)*-1)] overflow-hidden bg-brand-sky-wash pb-(--arc-h)`}
     >
-      <div className="h-(--home-header-height) flex-none" />
+      <div className="bg-home-hero flex h-first-screen min-h-[560px] flex-col">
+        <div className="h-(--home-header-height) flex-none" />
 
-      <div className="relative min-h-0 flex-1 [container:hero/size]">
-        <div className={`absolute inset-0 ${UNIT}`}>
-          <HeroCollage />
+        <div className="relative min-h-0 flex-1 [container:hero/size]">
+          <div className={`absolute inset-0 ${UNIT}`}>
+            <HeroCollage />
 
-          <div className="absolute inset-0 flex flex-col pt-6 hero-phone:pt-4">
-            <HeroStrip position="top" rows={HERO_STRIPS.top} />
-            <HeroCopy />
-            <HeroStrip position="bottom" rows={HERO_STRIPS.bottom} />
+            <div className="absolute inset-0 flex flex-col pt-6 hero-phone:pt-4">
+              <HeroStrip position="top" rows={HERO_STRIPS.top} />
+              <HeroCopy />
+              <HeroStrip position="bottom" rows={HERO_STRIPS.bottom} />
+            </div>
           </div>
         </div>
       </div>
