@@ -10,9 +10,10 @@ const LAYOUT =
   'hero-phone:px-5 hero-phone:py-6';
 
 // Each line stays whole; on phones `min()` keeps the heading inside a hero narrower
-// than ~360px.
+// than ~360px. No negative tracking: Montserrat's т has almost no side bearings, so
+// even -0.02em makes it touch its neighbours (гт, ст, та).
 const HEADING =
-  'text-[length:calc(46*var(--u))] leading-[1.12] font-extrabold tracking-[-0.02em] whitespace-nowrap text-ink hero-bands:text-[42px] hero-phone:text-[length:min(34px,9.4cqw)]';
+  'text-[length:calc(46*var(--u))] leading-[1.12] font-extrabold whitespace-nowrap text-ink hero-bands:text-[42px] hero-phone:text-[length:min(34px,9.4cqw)]';
 
 const LEDE =
   'text-[length:max(14px,calc(15*var(--u)))] leading-[1.65] font-medium text-ink-muted hero-bands:text-[15px]';
