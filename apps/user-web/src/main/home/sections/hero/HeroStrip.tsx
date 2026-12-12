@@ -3,29 +3,32 @@ import Image from 'next/image';
 import { HERO_PHOTO_SIZES, type HeroStripPhoto } from './content';
 
 type HeroStripProps = {
-  /** Which side of the copy: rows cling to the copy, the far rows get cropped. */
+  /** Top: two whole rows under the menu. Bottom: the rest, overflowing past the hero. */
   position: 'bottom' | 'top';
   rows: HeroStripPhoto[][];
 };
 
 /**
  * A band of photo rows above or below the copy, shown while the hero is narrow or tall
- * (`hero-bands`). The two bands share the height the copy leaves and show as many rows
- * as fit. A row is wider than the screen and centred without `safe`, so it overflows
- * both edges equally; the section crops it. Same `sizes` as the collage, so no photo
- * downloads twice.
+ * (`hero-bands`). The top band takes its rows' height — one row, or none, when a short
+ * hero would push the copy out of the first screen; the bottom band takes the rest and
+ * lets its rows run on below it — the section crops them. A row is wider than the screen
+ * and centred without `safe`, so it overflows both edges equally. Same `sizes` as the
+ * collage, so no photo downloads twice.
  */
 export function HeroStrip({ position, rows }: HeroStripProps) {
   return (
     <div
       aria-hidden="true"
-      className={`hidden min-h-0 flex-1 basis-0 flex-col gap-5 overflow-hidden hero-bands:flex hero-phone:gap-3.5 ${
-        position === 'top' ? 'justify-end' : 'justify-start'
+      className={`hidden flex-col gap-5 hero-bands:flex hero-phone:gap-3.5 ${
+        position === 'top' ? 'flex-none hero-shorter:hidden' : 'min-h-0 flex-1'
       }`}
     >
-      {rows.map((row) => (
+      {rows.map((row, index) => (
         <div
-          className="flex flex-none justify-center gap-5 hero-phone:gap-3.5"
+          className={`flex flex-none justify-center gap-5 hero-phone:gap-3.5 ${
+            position === 'top' && index > 0 ? 'hero-short:hidden' : ''
+          }`}
           key={row.map((photo) => photo.id).join()}
         >
           {row.map((photo) => (

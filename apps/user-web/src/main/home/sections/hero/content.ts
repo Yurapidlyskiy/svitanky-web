@@ -149,17 +149,21 @@ function strip(rows: PhotoName[][]): HeroStripPhoto[][] {
 }
 
 /**
- * When the hero is narrow or tall the frame does not fit: rows of photos above and below
- * the copy instead.
- * Neighbouring rows hold 4 and 3 photos, so centring them offsets them like bricks.
+ * When the hero is narrow or tall the frame does not fit: bands of photo rows above and
+ * below the copy instead, hung from the top like the frame. The top band is two whole
+ * rows under the menu; the bottom band runs from the copy past the first screen, into the
+ * zone the next section's arc covers. Rows alternate 6 / 5 photos — wider than any
+ * tablet — so centring them offsets them like bricks.
  */
 export const HERO_STRIPS = {
   bottom: strip([
-    ['selfie', 'candles', 'church'],
-    ['hug', 'lineup', 'mountains', 'campfire'],
+    ['campfire', 'selfie', 'candles', 'church', 'lineup'],
+    ['lineup', 'hug', 'lineup', 'mountains', 'campfire', 'selfie'],
+    ['church', 'selfie', 'candles', 'church', 'mountains'],
+    ['mountains', 'campfire', 'mountains', 'selfie', 'hug', 'church'],
   ]),
   top: strip([
-    ['mountains', 'campfire', 'lineup', 'selfie'],
-    ['hug', 'church', 'candles'],
+    ['church', 'mountains', 'campfire', 'lineup', 'selfie', 'hug'],
+    ['candles', 'hug', 'church', 'candles', 'mountains'],
   ]),
 };
