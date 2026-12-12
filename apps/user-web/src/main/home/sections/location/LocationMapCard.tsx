@@ -6,8 +6,10 @@ export function LocationMapCard() {
   const city = t('city');
 
   return (
-    <div className="rounded-3xl bg-[#fefdf9] p-4 shadow-lift sm:p-8">
-      <div className="relative">
+    // From lg the card fills its column, like the about copy above it, and is as tall as
+    // the copy beside it (360px at the least); corners of 32px, the map centred.
+    <div className="flex items-center rounded-3xl bg-[#fefdf9] p-4 shadow-lift sm:p-8 lg:min-h-[360px] lg:rounded-[32px]">
+      <div className="relative w-full">
         <Image
           alt={t('mapAlt', { city })}
           className="h-auto w-full"
