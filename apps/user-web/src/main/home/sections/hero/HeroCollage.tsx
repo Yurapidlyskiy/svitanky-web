@@ -1,10 +1,12 @@
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 
-import { HERO_STAGE, HERO_TILE, HERO_TILES } from './content';
+import { HERO_PHOTO_SIZES, HERO_TILE, HERO_TILES } from './content';
 
 /**
- * The decorative photo frame: a 1440×760 stage centred on the hero, cropped at the sides
- * on narrower screens and never scaled.
+ * The decorative photo frame: a 1440×760 stage scaled by `--s`, centred on the hero and
+ * cropped at the sides; it starts 40·s px below the header and runs 40·s px past the
+ * hero's bottom edge, which clips it. Tile coordinates are stage px, multiplied in CSS.
  *
  * Every tile is in the first screen, so they load eagerly — but without a preload: the
  * 18 tiles share 7 files (same src, same sizes → same URL), the heading is the LCP
@@ -15,26 +17,21 @@ export function HeroCollage() {
   return (
     <div
       aria-hidden="true"
-      className="absolute top-0 left-1/2 -translate-x-1/2"
-      style={{ height: HERO_STAGE.height, width: HERO_STAGE.width }}
+      className="absolute top-[calc(40px*var(--s))] left-1/2 h-full w-[calc(1440px*var(--s))] -translate-x-1/2"
     >
       {HERO_TILES.map((tile) => (
         <Image
           alt=""
-          className="absolute rounded-[14px] bg-pill-ring object-cover"
+          // Sized by class: preflight's `height: auto` would let a portrait photo grow.
+          className="absolute top-[calc(var(--y)*var(--s)*1px)] left-[calc(var(--x)*var(--s)*1px)] h-[calc(180px*var(--s))] w-[calc(240px*var(--s))] rounded-[14px] bg-pill-ring object-cover"
           height={HERO_TILE.height}
           key={tile.id}
           loading="eager"
-          sizes={`${HERO_TILE.width}px`}
+          sizes={HERO_PHOTO_SIZES}
           src={tile.src}
-          // Explicit box: preflight's `height: auto` would let a portrait photo grow.
-          style={{
-            height: HERO_TILE.height,
-            left: tile.left,
-            objectPosition: tile.position,
-            top: tile.top,
-            width: HERO_TILE.width,
-          }}
+          style={
+            { '--x': tile.left, '--y': tile.top, objectPosition: tile.position } as CSSProperties
+          }
           width={HERO_TILE.width}
         />
       ))}

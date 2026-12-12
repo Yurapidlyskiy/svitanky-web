@@ -23,10 +23,15 @@ const PHOTOS = {
 
 type PhotoName = keyof typeof PHOTOS;
 
-/** The fixed stage the collage is drawn on; it is centred and cropped, never scaled. */
-export const HERO_STAGE = { height: 760, width: 1440 };
-
+/** A tile's intrinsic size at `--s: 1` (CSS scales it); the stage is 1440×760. */
 export const HERO_TILE = { height: 180, width: 240 };
+
+/**
+ * One `sizes` for every photo in the section — the largest tile, 240·1.25. The browser
+ * picks a srcset entry from `sizes` and the pixel ratio, not from the rendered box, so the
+ * collage and the strips resolve to the same URL and each photo downloads once.
+ */
+export const HERO_PHOTO_SIZES = '300px';
 
 /**
  * Six columns framing the empty centre where the text sits; the outer two run off the

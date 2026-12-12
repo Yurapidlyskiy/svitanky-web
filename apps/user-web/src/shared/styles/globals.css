@@ -41,6 +41,26 @@
   --site-header-height: 6.25rem;
   /* The transparent home header: 18px padding around a 48px row. */
   --home-header-height: 5.25rem;
+  /* Scale of the home first screen (hero collage, its copy, the home header width). */
+  --s: 1;
+}
+
+@media (width >= 1800px) {
+  :root {
+    --s: 1.25;
+  }
+}
+
+@media (width < 1340px) {
+  :root {
+    --s: 0.9;
+  }
+}
+
+@media (width < 1150px) {
+  :root {
+    --s: 0.8;
+  }
 }
 
 html {
