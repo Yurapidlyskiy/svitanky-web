@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useLanguageSwitch } from './useLanguageSwitch';
+import { HEADER_CLASSES } from './variants';
 
 /** Desktop language dropdown. Languages still being translated are listed but disabled. */
 export function LanguageMenu() {
@@ -24,14 +25,15 @@ export function LanguageMenu() {
         aria-busy={isPending}
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        className="flex h-11 w-[68px] shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-sky-800 xl:h-12 xl:w-20 text-sm font-bold text-sky-800 transition-all duration-200 ease-out hover:scale-105 hover:bg-sky-50 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+        aria-label={t('current', { locale })}
+        className={HEADER_CLASSES.language}
         onClick={() => setIsOpen((wasOpen) => !wasOpen)}
         type="button"
       >
         {current?.code}
         <svg
           aria-hidden="true"
-          className={`size-3 transition-transform duration-200 ease-out ${isOpen ? 'rotate-180' : ''}`}
+          className={`size-3 transition-transform duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           strokeLinecap="round"
@@ -45,7 +47,7 @@ export function LanguageMenu() {
       {isOpen && (
         <div
           aria-label={t('menuLabel')}
-          className="absolute right-0 top-full z-10 mt-2 flex min-w-full origin-top-right animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 flex-col gap-1 rounded-2xl border-2 border-sky-800 bg-white p-1 shadow-lg duration-150"
+          className="absolute right-0 top-full z-10 mt-2 flex min-w-full origin-top-right flex-col gap-1 rounded-2xl border-2 border-sky-800 bg-white p-1 shadow-lg motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:slide-in-from-top-1 motion-safe:duration-150"
           role="menu"
         >
           {languages.map((option) => (

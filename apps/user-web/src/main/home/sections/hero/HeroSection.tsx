@@ -1,32 +1,46 @@
-import { PageHero } from '@/shared/ui';
+import { montserrat } from '@/shared/fonts/montserrat';
 
-import { HERO_FOCUS, HERO_IMAGE } from './content';
-import { HeroActions } from './HeroActions';
-import { HeroSubtitle } from './HeroSubtitle';
-import { HeroTitle } from './HeroTitle';
-import { HeroWave } from './HeroWave';
+import { HERO_STRIPS } from './content';
+import { HeroCollage } from './HeroCollage';
+import { HeroCopy } from './HeroCopy';
+import { HeroStrip } from './HeroStrip';
 
+// `--u` is one stage unit. max(): the frame fills the hero's width and at least 800u of
+// its height, so no background shows at the sides or the bottom; min(): the hero stays
+// at least 640u tall, so the copy (centred at 460u) never runs off a wide, short screen.
+// cqw/cqh are the hero's own box (a size container): no header height, no JavaScript,
+// the layout is final straight from SSR.
+const UNIT = '[--u:clamp(0.7px,min(max(100cqw/1440,100cqh/800),100cqh/640),1.35px)]';
+
+/**
+ * The home first screen: header + hero fill exactly one screen (560px at the least).
+ * The section slides up under the transparent home header (absolutely positioned), so
+ * both share one ground. Below the first screen it runs on for `--arc-h` more, where the
+ * photos continue under the about section's arc; the section crops them there. The
+ * gradient is on the first-screen box, so the taller section does not move it.
+ */
 export function HeroSection() {
   return (
-    // Mobile: the card runs under the next section, closing the page gap.
-    // Desktop: the wave starts below the fold, so the first screen is all photo.
-    <div className="-mb-14 lg:mb-0 lg:[--hero-bleed:7rem]">
-      <PageHero
-        contentClassName="lg:left-[60px] lg:-top-[30px] lg:py-20 xl:px-[100px]"
-        focus={HERO_FOCUS}
-        image={HERO_IMAGE}
-        overlay={<HeroWave />}
-      >
-        <div className="relative w-full lg:flex lg:min-h-[300px] lg:max-w-[600px] lg:origin-left lg:flex-col lg:scale-110">
-          <div className="pointer-events-none absolute top-1/2 left-[180px] -z-10 hidden size-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-canvas/90 blur-[100px] lg:block" />
+    <section
+      aria-labelledby="hero-title"
+      className={`${montserrat.variable} font-montserrat mt-[calc(var(--site-header-height)*-1)] overflow-hidden bg-brand-sky-wash pb-(--arc-h)`}
+    >
+      <div className="bg-home-hero flex h-first-screen min-h-[560px] flex-col">
+        <div className="h-(--site-header-height) flex-none" />
 
-          <div className="relative z-10 flex flex-col items-center gap-4 lg:items-start lg:gap-7">
-            <HeroTitle className="text-[clamp(2.25rem,10vw,3.25rem)] leading-[1] lg:origin-left lg:-rotate-[3deg] lg:text-left lg:text-[4.5rem] lg:leading-[0.95]" />
-            <HeroSubtitle className="text-base font-medium leading-snug text-brand-navy lg:max-w-md lg:text-xl lg:leading-[1.1] lg:text-sky-900" />
-            <HeroActions className="mt-1 flex w-full max-w-xs flex-col gap-3 lg:mt-0 lg:w-auto lg:max-w-none lg:flex-row lg:flex-wrap lg:gap-4" />
+        <div className="relative min-h-0 flex-1 [container:hero/size]">
+          <div className={`absolute inset-0 ${UNIT}`}>
+            <HeroCollage />
+
+            {/* Lets the pointer through to the frame; the copy and the strip photos take it back. */}
+            <div className="pointer-events-none absolute inset-0 flex flex-col pt-6 hero-phone:pt-4">
+              <HeroStrip position="top" rows={HERO_STRIPS.top} />
+              <HeroCopy />
+              <HeroStrip position="bottom" rows={HERO_STRIPS.bottom} />
+            </div>
           </div>
         </div>
-      </PageHero>
-    </div>
+      </div>
+    </section>
   );
 }

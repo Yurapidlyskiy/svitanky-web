@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import { Link } from '@/shared/i18n/navigation';
-import { Section, SectionHeading } from '@/shared/ui';
+import { Section } from '@/shared/ui';
 
 import { LOCATION_CTA_HREF } from './content';
 import { LocationMapCard } from './LocationMapCard';
@@ -10,26 +10,26 @@ export function LocationSection() {
   const t = useTranslations('home.location');
 
   return (
-    <Section aria-label={t('eyebrow')} contained id="location">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <Section aria-labelledby="location-title" className="mt-6 sm:mt-10" contained id="location">
+      {/* Mirrors the about section above: two equal columns, the map card as wide as the
+          copy above it and as tall as the copy beside it (360px at the least). A little
+          more room than the page gap above, so the two sections read apart. */}
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-12">
         <LocationMapCard />
 
-        <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-amber-600 sm:text-sm">
-            {t('eyebrow')}
-          </p>
+        <div className="min-w-0 lg:self-center">
+          {/* Set like the about section's closing line, not as a capitalised section title. */}
+          <h2 className="text-base font-extrabold text-sky-800 sm:text-lg" id="location-title">
+            {t('title')}
+          </h2>
 
-          <SectionHeading align="left" className="xl:text-5xl" size="md" tone="navy">
-            {t('city')}
-          </SectionHeading>
-
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-brand-navy sm:text-lg">
+          <div className="mt-5 space-y-5 text-base leading-relaxed text-brand-navy sm:text-lg">
             <p>{t('p1')}</p>
             <p>{t('p2')}</p>
           </div>
 
           <Link
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-brand-amber px-7 py-3.5 font-semibold text-brand-navy shadow-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-brand-amber-strong hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber-strong"
+            className="mt-7 inline-flex items-center gap-3 rounded-full bg-brand-amber px-7 py-3.5 font-semibold text-brand-navy shadow-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-brand-amber-strong hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber-strong"
             href={LOCATION_CTA_HREF}
           >
             {t('cta')}

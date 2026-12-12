@@ -10,9 +10,9 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import localFont from 'next/font/local';
 
-// The site-wide text face, preloaded everywhere. The two accent faces are declared where
-// they are used — Nunito in the home hero title, Balsamiq in shared/fonts/display.ts — so
-// only their routes preload them.
+// The site-wide text face, preloaded everywhere. The other faces are declared where they
+// are used — Balsamiq in shared/fonts/display.ts, so only its routes preload it; Montserrat
+// in shared/fonts/montserrat.ts, which the header imports, so it preloads site-wide.
 const geistSans = localFont({
   src: '../../shared/fonts/Geist-Variable.woff2',
   variable: '--font-geist-sans',
