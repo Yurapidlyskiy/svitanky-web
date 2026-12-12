@@ -166,6 +166,131 @@ section[id] {
   animation: sun-pulse 5s ease-in-out infinite;
 }
 
+/* The home hero's support link — "the sun rises" (main/home/sections/hero/HeroSupportLink).
+   Every size follows the circle's diameter `--ic`; the text–circle gap is half of it, so
+   the turning rays never reach the label. Hover only where there is a mouse; the press
+   (`.is-pressed`, set for 350ms before navigating) everywhere. */
+.support-sun {
+  --ic: 32px;
+  --ray-d: calc(var(--ic) * 0.73);
+  --ray-l: calc(var(--ic) * 0.2);
+  --ray-w: calc(var(--ic) * 0.09);
+  --burst: calc(var(--ic) * 0.32);
+  gap: calc(var(--ic) * 0.5);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.support-sun:active {
+  transform: scale(0.96);
+}
+
+.support-sun:focus-visible {
+  outline: 3px solid var(--color-brand-blue);
+  outline-offset: 4px;
+}
+
+.support-sun-ic {
+  position: relative;
+  width: var(--ic);
+  height: var(--ic);
+}
+
+.support-sun-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.support-sun-rays i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ray-w);
+  height: var(--ray-l);
+  border-radius: 2px;
+  background: var(--color-brand-yellow);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--r)) translateY(calc(var(--ic) / -2)) scaleY(0.2);
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.25s;
+}
+
+@media (hover: hover) {
+  .support-sun:hover {
+    box-shadow:
+      0 0 0 1.5px #ffe2a0,
+      0 16px 36px -12px rgb(255 170 40 / 0.6);
+  }
+
+  .support-sun:hover .support-sun-rays {
+    animation: support-sun-spin 9s linear infinite;
+  }
+
+  .support-sun:hover .support-sun-rays i {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--r)) translateY(calc(var(--ray-d) * -1)) scaleY(1);
+  }
+}
+
+.support-sun.is-pressed {
+  animation: support-sun-press 0.45s ease;
+}
+
+.support-sun.is-pressed .support-sun-ic {
+  animation: support-sun-pulse 0.6s ease;
+}
+
+.support-sun.is-pressed .support-sun-rays i {
+  animation: support-sun-burst 0.7s ease-out forwards;
+}
+
+@keyframes support-sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes support-sun-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--r)) translateY(calc(var(--ray-d) * -1));
+  }
+
+  70% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--r))
+      translateY(calc(var(--ray-d) * -1 - var(--burst)));
+  }
+}
+
+@keyframes support-sun-press {
+  30% {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes support-sun-pulse {
+  40% {
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support-sun,
+  .support-sun * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal,
   .scroll-reveal.reveal-from-left:not(.is-visible),
