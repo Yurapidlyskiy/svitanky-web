@@ -8,7 +8,7 @@ type ValueCardProps = {
 };
 
 const GROUND = {
-  accent: 'bg-brand-sky-wash shadow-card-accent',
+  accent: 'bg-brand-sky-band shadow-card-accent',
   plain: 'bg-white shadow-card',
 };
 
