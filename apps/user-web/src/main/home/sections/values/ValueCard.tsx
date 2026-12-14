@@ -1,25 +1,27 @@
-import Image from 'next/image';
-
 type ValueCardProps = {
-  icon: { src: string; alt: string };
+  /** The mission and the vision: pale blue instead of white, otherwise identical. */
+  accent: boolean;
+  /** The card's `grid-area` in the section's grid. */
+  area: string;
+  text: string;
   title: string;
-  description: string;
 };
 
-export function ValueCard({ description, icon, title }: ValueCardProps) {
+const GROUND = {
+  accent: 'bg-brand-sky-band shadow-card-accent',
+  plain: 'bg-white shadow-card',
+};
+
+export function ValueCard({ accent, area, text, title }: ValueCardProps) {
   return (
-    <article className="flex flex-col gap-5 rounded-3xl bg-white p-8 shadow-sm">
-      <div className="flex size-16 items-center justify-center rounded-2xl bg-amber-400">
-        <Image
-          alt={icon.alt}
-          className="size-9 object-contain"
-          height={36}
-          src={icon.src}
-          width={36}
-        />
-      </div>
-      <h3 className="text-2xl font-black uppercase text-brand-navy">{title}</h3>
-      <p className="text-base leading-relaxed text-slate-700">{description}</p>
+    <article
+      className={`flex flex-col gap-3 rounded-[24px] px-[22px] py-6 min-[600px]:px-7 min-[600px]:py-[30px] ${
+        accent ? GROUND.accent : GROUND.plain
+      }`}
+      style={{ gridArea: area }}
+    >
+      <h3 className="text-[21px] font-extrabold text-brand-blue">{title}</h3>
+      <p className="text-[15px] leading-[1.65] text-ink-muted">{text}</p>
     </article>
   );
 }

@@ -1,46 +1,39 @@
-import type { StatIconName } from '@/shared/ui';
-
 import { ROUTES } from './routes';
 
-export type DirectionAccent = 'amber' | 'navy' | 'green';
 export type DirectionFocalPoint = 'center' | 'upper';
+
+export type DirectionId = 'camps' | 'home' | 'weekends';
 
 /** The untranslated part of a direction — its texts are in `common.directions.items.<id>`. */
 export type Direction = {
-  accent: DirectionAccent;
+  /** Its own page, `/activities/<id>`. */
   href: string;
-  icon: StatIconName;
-  id: 'camps' | 'home' | 'weekends';
+  id: DirectionId;
   image: string;
   imageFocalPoint?: DirectionFocalPoint;
-  order: string;
 };
 
 /** The foundation's three directions, shown on the home page and on /activities. */
 export const DIRECTIONS: Direction[] = [
   {
-    accent: 'amber',
-    href: `${ROUTES.activities}#weekends`,
-    icon: 'people',
+    href: `${ROUTES.activities}/weekends`,
     id: 'weekends',
     image: '/assets/images/activities/weekends-activity.JPG',
     imageFocalPoint: 'upper',
-    order: '01',
   },
   {
-    accent: 'navy',
-    href: `${ROUTES.activities}#camps`,
-    icon: 'tent',
+    href: `${ROUTES.activities}/camps`,
     id: 'camps',
     image: '/assets/images/activities/camps-activity.JPG',
-    order: '02',
   },
   {
-    accent: 'green',
-    href: `${ROUTES.activities}#home`,
-    icon: 'home-heart',
+    href: `${ROUTES.activities}/home`,
     id: 'home',
     image: '/assets/images/shared/poster-3.jpg',
-    order: '03',
   },
 ];
+
+/** The direction a route segment names, or `undefined` — the segment is untrusted input. */
+export function findDirection(id: string): Direction | undefined {
+  return DIRECTIONS.find((direction) => direction.id === id);
+}

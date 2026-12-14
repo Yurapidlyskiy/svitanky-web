@@ -23,7 +23,7 @@ export function CommunityLifeRow({ image, reverse = false, text }: CommunityLife
         />
       </div>
       <div
-        className={`flex w-full items-center p-8 sm:w-1/2 ${reverse ? 'bg-[#E3ECFA]' : 'bg-sand'}`}
+        className={`flex w-full items-center p-8 sm:w-1/2 ${reverse ? 'bg-brand-sky-band' : 'bg-sand'}`}
       >
         <p className="text-lg font-black leading-snug text-brand-navy sm:text-xl">{text}</p>
       </div>

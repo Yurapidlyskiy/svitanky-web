@@ -1,4 +1,4 @@
-/** How long the press animation plays before the support link navigates. */
+/** How long a link's press animation plays before it navigates (`SunriseLink`). */
 export const PRESS_DELAY_MS = 350;
 
 type ClickLike = {
@@ -10,7 +10,7 @@ type ClickLike = {
 };
 
 /**
- * Whether a click on the support link plays the press animation and navigates after it.
+ * Whether a click on the link plays the press animation and navigates after it.
  * A modified or non-primary click is left to the browser (new tab, new window, download),
  * and so is any click when the visitor asked for reduced motion.
  */

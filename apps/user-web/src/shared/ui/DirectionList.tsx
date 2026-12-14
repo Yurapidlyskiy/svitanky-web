@@ -13,7 +13,7 @@ export function DirectionList({ className = '' }: DirectionListProps) {
   const t = useTranslations('common.directions');
 
   return (
-    <div className={`flex flex-col gap-8 lg:gap-10 ${className}`}>
+    <div className={`flex flex-col gap-7 ${className}`}>
       {DIRECTIONS.map(({ id, image, ...direction }, index) => (
         <DirectionCard
           key={id}

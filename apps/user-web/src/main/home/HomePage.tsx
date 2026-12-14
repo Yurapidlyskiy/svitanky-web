@@ -1,3 +1,5 @@
+import { TeamSection } from '@/shared/ui';
+
 import { AboutSection } from './sections/about';
 import { CommunityLifeSection } from './sections/community-life';
 import { GallerySection } from './sections/gallery';
@@ -5,9 +7,9 @@ import { HeroSection } from './sections/hero';
 import { JoinCommunitySection } from './sections/join-community';
 import { LocationSection } from './sections/location';
 import { RaisingFundsSection } from './sections/raising-funds';
-import { TeamSection } from './sections/team';
 import { ValuesSection } from './sections/values';
-import { VideoSection } from './sections/video';
+// Not on the home page for now; the section is kept for later.
+// import { VideoSection } from './sections/video';
 
 // `--arc-h`: how far the about section's arc reaches up over the hero's photos, below
 // the first screen. `--section-gap` is shared, so the about section can cancel it.
@@ -28,8 +30,8 @@ export function HomePage() {
       <GallerySection />
       <RaisingFundsSection />
       <JoinCommunitySection />
-      <VideoSection />
-      <TeamSection />
+      {/* <VideoSection /> */}
+      <TeamSection className="pb-16 lg:pb-20" />
     </div>
   );
 }
