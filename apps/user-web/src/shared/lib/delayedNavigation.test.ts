@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { shouldAnimateClick } from './lib';
+import { shouldAnimateClick } from './delayedNavigation';
 
 const PLAIN = { altKey: false, button: 0, ctrlKey: false, metaKey: false, shiftKey: false };
 

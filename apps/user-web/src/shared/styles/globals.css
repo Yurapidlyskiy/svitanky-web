@@ -35,12 +35,16 @@
   --color-ink-muted: #586974;
   --color-pill-ring: #e1effa;
   --color-pill-shadow: #d9ebf8;
+  --color-card-ring: #e6f0f8;
 
   --shadow-pill: 0 1px 0 var(--color-pill-shadow), 0 0 0 1px var(--color-pill-ring);
   --shadow-pill-raised: 0 8px 22px -10px rgb(27 93 141 / 0.35), 0 0 0 1px var(--color-pill-ring);
 
   /* Soft navy lift under cards and photo frames. */
   --shadow-lift: 0 12px 40px -12px rgb(0 69 116 / 0.18);
+  /* The white cards (values, directions) and the pale blue ones (mission, vision). */
+  --shadow-card: 0 0 0 1px var(--color-card-ring), 0 20px 40px -32px rgb(27 93 141 / 0.4);
+  --shadow-card-accent: 0 0 0 1px var(--color-pill-shadow), 0 20px 40px -32px rgb(27 93 141 / 0.4);
 }
 
 :root {
@@ -195,7 +199,8 @@ section[id] {
   }
 }
 
-/* The home hero's support link — "the sun rises" (main/home/sections/hero/HeroSupportLink).
+/* The pill link with a rising sun — "the sun rises" (shared/ui/SunriseLink): the home hero's
+   support link and the directions' "more" buttons.
    Every size follows the circle's diameter `--ic`; the text–circle gap is half of it, so
    the turning rays never reach the label. Hover only where there is a mouse; the press
    (`.is-pressed`, set for 350ms before navigating) everywhere. */

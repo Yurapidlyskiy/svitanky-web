@@ -1,83 +1,69 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
-import type { DirectionAccent, DirectionFocalPoint } from '@/shared/config/directions';
-import { Link } from '@/shared/i18n/navigation';
+import type { DirectionFocalPoint } from '@/shared/config/directions';
 
-import { StatIcon, type StatIconName } from './StatIcon';
+import { SunriseLink } from './SunriseLink';
 
 type DirectionCardProps = {
-  accent?: DirectionAccent;
   description: string;
   href: string;
-  icon: StatIconName;
   image: { src: string; alt: string };
   imageFocalPoint?: DirectionFocalPoint;
   imageSide?: 'left' | 'right';
-  order: string;
   title: string;
 };
 
-const ACCENT_STYLES: Record<DirectionAccent, string> = {
-  amber: 'bg-amber-400 text-white',
-  navy: 'bg-brand-navy-muted text-white',
-  green: 'bg-brand-green text-white',
+// From 900px the photo and the copy sit side by side, the photo's column the wider one,
+// on the side `imageSide` asks for; below, the photo is always on top.
+const COLUMNS = {
+  left: 'min-[900px]:grid-cols-[1.15fr_1fr]',
+  right: 'min-[900px]:grid-cols-[1fr_1.15fr]',
 };
 
+/**
+ * A direction: photo and copy, no gap between them. The card clips its corners; the
+ * "more" button sits 48px+ from any edge, so its rays (~13px past the pill) stay whole.
+ */
 export function DirectionCard({
-  accent = 'navy',
   description,
   href,
-  icon,
   image,
   imageFocalPoint = 'center',
   imageSide = 'left',
-  order,
   title,
 }: DirectionCardProps) {
   const t = useTranslations('common.directions');
 
   return (
-    <article className="grid overflow-hidden rounded-[28px] bg-white shadow-sm transition-shadow duration-200 ease-out hover:shadow-lg lg:grid-cols-2">
+    <article
+      className={`grid min-h-[360px] overflow-hidden rounded-[24px] bg-white shadow-card ${COLUMNS[imageSide]}`}
+    >
       <div
-        className={`relative aspect-[16/9] w-full sm:aspect-[21/9] lg:aspect-auto lg:min-h-[220px] ${
-          imageSide === 'right' ? 'lg:order-2' : ''
-        }`}
+        className={`relative aspect-[16/10] min-[900px]:aspect-auto ${imageSide === 'right' ? 'min-[900px]:order-2' : ''}`}
       >
         <Image
           alt={image.alt}
           className={`object-cover ${imageFocalPoint === 'upper' ? 'object-[center_34%]' : 'object-center'}`}
           fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(max-width: 899px) 100vw, 660px"
           src={image.src}
         />
       </div>
 
-      <div className="relative flex items-center gap-5 overflow-hidden p-6 sm:gap-6 sm:p-8">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 select-none font-heading text-7xl font-black leading-none text-[#FBE7C4] sm:text-8xl lg:text-9xl"
-        >
-          {order}
-        </span>
-
-        <span
-          className={`relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl sm:size-16 ${ACCENT_STYLES[accent]}`}
-        >
-          <StatIcon name={icon} />
-        </span>
-
-        <div className="relative z-10 flex flex-col gap-2">
-          <h3 className="text-xl font-black text-brand-navy">{title}</h3>
-          <p className="max-w-md text-sm leading-relaxed text-slate-600">{description}</p>
-          <Link
-            aria-label={t('moreLabel', { title })}
-            className="mt-1 inline-flex w-fit items-center gap-1 text-sm font-bold text-brand-navy-muted transition-colors duration-200 ease-out hover:text-amber-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
-            href={href}
-          >
-            {t('more')} &gt;
-          </Link>
-        </div>
+      <div className="flex flex-col justify-center gap-4 px-6 py-7 min-[600px]:px-14 min-[600px]:py-12">
+        <h3 className="text-2xl leading-[1.15] font-extrabold text-brand-blue min-[600px]:text-[30px]">
+          {title}
+        </h3>
+        <p className="max-w-[440px] text-base leading-[1.65] text-ink-muted min-[600px]:text-[17px]">
+          {description}
+        </p>
+        <SunriseLink
+          ariaLabel={t('moreLabel', { title })}
+          className="mt-2 self-start"
+          href={href}
+          label={t('more')}
+        />
       </div>
     </article>
   );

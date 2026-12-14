@@ -1,8 +1,10 @@
+'use client';
+
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
 
 import { useRouter } from '@/shared/i18n/navigation';
 
-import { PRESS_DELAY_MS, shouldAnimateClick } from './lib';
+import { PRESS_DELAY_MS, shouldAnimateClick } from '@/shared/lib/delayedNavigation';
 
 /**
  * Lets a link play its press animation before it navigates: a plain click is held for

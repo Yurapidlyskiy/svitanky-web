@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
-import { HeroSupportLink } from './HeroSupportLink';
+import { ROUTES } from '@/shared/config/routes';
+import { SunriseLink } from '@/shared/ui';
 
 // Collage: centred in the frame's free middle, 460u below the hero's top, every size in
 // `--u`. Strips (`hero-bands`): in the flow between the two bands, fixed sizes.
@@ -31,7 +32,7 @@ export function HeroCopy() {
         })}
       </h1>
       <p className={LEDE}>{t('lede')}</p>
-      <HeroSupportLink label={t('support')} />
+      <SunriseLink className="mt-1.5" href={ROUTES.support} label={t('support')} />
     </div>
   );
 }

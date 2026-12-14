@@ -4,6 +4,7 @@ const PAGES = [
   { path: '/', title: 'Світанки України' },
   { path: '/about', title: 'Про нас — Світанки України' },
   { path: '/activities', title: 'Напрямки діяльності — Світанки України' },
+  { path: '/activities/camps', title: 'Табори — Світанки України' },
   { path: '/news', title: 'Новини — Світанки України' },
   { path: '/partners', title: 'Партнерам — Світанки України' },
   { path: '/support', title: 'Підтримати — Світанки України' },

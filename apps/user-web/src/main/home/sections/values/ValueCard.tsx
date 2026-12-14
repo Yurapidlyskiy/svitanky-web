@@ -7,11 +7,9 @@ type ValueCardProps = {
   title: string;
 };
 
-const DROP = '0_20px_40px_-32px_rgb(27_93_141/0.4)';
-
 const GROUND = {
-  accent: `bg-brand-sky-wash shadow-[0_0_0_1px_var(--color-pill-shadow),${DROP}]`,
-  plain: `bg-white shadow-[0_0_0_1px_#e6f0f8,${DROP}]`,
+  accent: 'bg-brand-sky-wash shadow-card-accent',
+  plain: 'bg-white shadow-card',
 };
 
 export function ValueCard({ accent, area, text, title }: ValueCardProps) {
