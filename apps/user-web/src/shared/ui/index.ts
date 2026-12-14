@@ -12,3 +12,4 @@ export { StatIcon } from './StatIcon';
 export type { StatIconName } from './StatIcon';
 export { DirectionList } from './DirectionList';
 export { SunriseLink } from './SunriseLink';
+export { TeamSection } from './TeamSection';

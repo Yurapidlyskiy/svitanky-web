@@ -1,15 +1,18 @@
 import { useTranslations } from 'next-intl';
 
-import { Reveal, Section, SectionHeading } from '@/shared/ui';
+import { TEAM_MEMBERS } from '@/shared/config/team';
 
-import { TEAM_MEMBERS } from './content';
+import { Reveal } from './Reveal';
+import { Section } from './Section';
+import { SectionHeading } from './SectionHeading';
 import { TeamMemberOrb } from './TeamMemberOrb';
 
-export function TeamSection() {
-  const t = useTranslations('about.team');
+/** "Our team" — the home page and /about; each page sets the vertical room it needs. */
+export function TeamSection({ className }: { className?: string }) {
+  const t = useTranslations('common.team');
 
   return (
-    <Section aria-label={t('title')} className="pb-24 pt-20 lg:pb-28 lg:pt-24" id="team">
+    <Section aria-label={t('title')} className={className} id="team">
       <SectionHeading lede={t('lede')} tone="navy">
         {t('title')}
       </SectionHeading>
