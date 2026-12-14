@@ -104,22 +104,35 @@ async function whenHydrated(element: Locator) {
     .toBe(true);
 }
 
-/** Whether the page's button with this text is disabled, read straight from the page. */
-function isDisabled(page: Page, text: string): Promise<boolean> {
-  return page.evaluate(
-    (label) =>
-      [...document.querySelectorAll('button')].find(
-        (button) => button.textContent?.trim() === label
-      )?.disabled ?? false,
-    text
-  );
+/**
+ * Opens the support page's "Become a Ray" card, picks the frequency and the amount, goes on
+ * to the details step and fills it in. Returns the card, its details form still unsent.
+ */
+async function startRay(
+  page: Page,
+  { amount, frequency }: { amount: number | { custom: number }; frequency: 'monthly' | 'one-time' }
+) {
+  await page.goto('/support');
+
+  const card = page.locator('#become-ray-form');
+
+  await whenHydrated(card);
+  // The real radios are visually hidden behind styled boxes.
+  await card.locator(`input[name="frequency"][value="${frequency}"]`).check({ force: true });
+  if (typeof amount === 'number') {
+    await card.locator(`input[name="amount"][value="${amount}"]`).check({ force: true });
+  } else {
+    await card.locator('input[name="amount"][value="custom"]').check({ force: true });
+    await card.getByLabel('Введіть суму').fill(String(amount.custom));
+  }
+  await card.getByRole('button', { name: /Стати Променем/ }).click();
+  await fillDonor(card);
+
+  return card;
 }
 
-function homeForm(page: Page): Locator {
-  return page
-    .locator('form')
-    .filter({ has: page.getByRole('button', { exact: true, name: 'Регулярно' }) });
-}
+const payButton = (card: Locator) =>
+  card.getByRole('button', { name: /Перейти до оплати|Зачекайте|Надсилаємо/ });
 
 async function fillDonor(scope: Locator) {
   await scope.getByLabel("Введіть ім'я").fill(DONOR.firstName);
@@ -136,19 +149,15 @@ function sign(fields: (number | string)[]): string {
     .digest('hex');
 }
 
-test.describe('donation form on the home page', () => {
+// The site's one donation form: the "Become a Ray" card on the support page.
+test.describe('"Become a Ray" card on the support page', () => {
   test('a monthly donation sends the donor to WayForPay with a signed order', async ({ page }) => {
     const errors = trackErrors(page);
     const { bodies, orders } = await stubWayForPay(page);
+    const card = await startRay(page, { amount: 350, frequency: 'monthly' });
 
-    await page.goto('/');
-
-    const form = homeForm(page);
-
-    await whenHydrated(form);
-    await form.getByText('350 грн', { exact: true }).click();
-    await fillDonor(form);
-    await form.getByRole('button', { exact: true, name: 'Регулярно' }).click();
+    await expect(card.getByText('350 грн щомісяця')).toBeVisible();
+    await payButton(card).click();
 
     await expect(page).toHaveURL(PAY_URL);
     await expect(page.getByRole('heading', { name: 'WayForPay payment page' })).toBeVisible();
@@ -193,17 +202,9 @@ test.describe('donation form on the home page', () => {
 
   test('a one-time donation with a custom amount is not a regular payment', async ({ page }) => {
     const { orders } = await stubWayForPay(page);
+    const card = await startRay(page, { amount: { custom: 777 }, frequency: 'one-time' });
 
-    await page.goto('/');
-
-    const form = homeForm(page);
-
-    await whenHydrated(form);
-    await form.locator('input[name="amount"][value="custom"]').check({ force: true });
-    await form.getByLabel('Введіть суму').fill('777');
-    await fillDonor(form);
-    await form.getByRole('button', { exact: true, name: 'Одноразово' }).click();
-
+    await payButton(card).click();
     await expect(page).toHaveURL(PAY_URL);
 
     const { fields, lists } = theOrder(orders);
@@ -226,74 +227,36 @@ test.describe('donation form on the home page', () => {
       };
     });
     await stubWayForPay(page);
-    await page.goto('/');
+    const card = await startRay(page, { amount: 150, frequency: 'one-time' });
 
-    const form = homeForm(page);
-
-    await whenHydrated(form);
-    await form.getByText('150 грн', { exact: true }).click();
-    await fillDonor(form);
-    await form.getByRole('button', { exact: true, name: 'Одноразово' }).click();
+    await payButton(card).click();
 
     await expect
       .poll(() => page.evaluate(() => (window as SentWindow).__orderSent === true))
       .toBe(true);
-    await expect.poll(() => isDisabled(page, 'Одноразово')).toBe(true);
-    await expect.poll(() => isDisabled(page, 'Регулярно')).toBe(true);
+    await expect(payButton(card)).toBeDisabled();
 
     // What the Back button does when the browser restores the page from its cache.
     await page.evaluate(() =>
       window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
     );
-    await expect.poll(() => isDisabled(page, 'Одноразово')).toBe(false);
-    await expect.poll(() => isDisabled(page, 'Регулярно')).toBe(false);
+    await expect(payButton(card)).toBeEnabled();
   });
 
   test('the server refuses a donation the browser let through', async ({ page }) => {
     const { orders } = await stubWayForPay(page);
+    const card = await startRay(page, { amount: 350, frequency: 'monthly' });
 
-    await page.goto('/');
-
-    const form = homeForm(page);
-
-    await whenHydrated(form);
     // Skip the browser's own checks, as a script or an old browser would.
-    await form.evaluate((node) => {
+    await card.locator('form').evaluate((node) => {
       (node as HTMLFormElement).noValidate = true;
     });
-    await form.getByText('350 грн', { exact: true }).click();
-    await fillDonor(form);
-    await form.getByLabel('Email').fill('not-an-email');
-    await form.getByRole('button', { exact: true, name: 'Регулярно' }).click();
+    await card.getByLabel('Email').fill('not-an-email');
+    await payButton(card).click();
 
-    await expect(form.getByText('Вкажіть коректний email.')).toBeVisible();
+    await expect(card.getByText('Вкажіть коректний email.')).toBeVisible();
     expect(orders).toEqual([]);
-    await expect(page).toHaveURL('/');
-  });
-});
-
-test.describe('"Become a Ray" card on the support page', () => {
-  test('collects the details and sends the donor to WayForPay', async ({ page }) => {
-    const errors = trackErrors(page);
-    const { orders } = await stubWayForPay(page);
-
-    await page.goto('/support');
-
-    const card = page.locator('#become-ray-form');
-
-    await whenHydrated(card);
-    await card.getByRole('button', { name: /Стати Променем/ }).click();
-    await expect(card.getByText('350 грн щомісяця')).toBeVisible();
-
-    await fillDonor(card);
-    await card.getByRole('button', { name: /Перейти до оплати/ }).click();
-
-    await expect(page).toHaveURL(PAY_URL);
-    expect(theOrder(orders).fields).toMatchObject({
-      amount: '350',
-      regularMode: 'monthly',
-    });
-    expect(errors).toEqual([]);
+    await expect(page).toHaveURL('/support');
   });
 
   test('refuses an amount outside the limits before asking for any details', async ({ page }) => {
