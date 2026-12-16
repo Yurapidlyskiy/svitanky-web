@@ -5,16 +5,23 @@ import { useState } from 'react';
 
 import { DONATION_LIMITS } from '@/shared/config/support';
 import { isAllowedAmount, parseWholeAmount } from '@/shared/payments/donation/amount';
-import { errorClassName, inputClassName, labelClassName } from '@/shared/payments/donation/styles';
+import { errorClassName } from '@/shared/payments/donation/styles';
 
 import { AmountOptions } from './AmountOptions';
+import { CustomAmountField } from './CustomAmountField';
 import { DetailsStep } from './DetailsStep';
 import { FrequencyTabs } from './FrequencyTabs';
+import { RayCta } from './RayCta';
 import { TrustBadges } from './TrustBadges';
 
 import { DEFAULT_AMOUNT, DEFAULT_FREQUENCY } from './content';
 import type { RayAmount, RayFrequency } from './types';
 
+const CARD =
+  'mx-auto flex w-[720px] max-w-full flex-col gap-6 rounded-3xl bg-canvas px-5 pt-7 pb-6 shadow-[0_0_0_1px_var(--color-pill-ring),0_40px_80px_-40px_rgb(27_93_141/0.45)] ' +
+  'min-[640px]:rounded-[32px] min-[640px]:px-8 min-[640px]:pt-10 min-[640px]:pb-8 lg:px-12 lg:pt-12 lg:pb-10';
+
+/** The donation card: pick how often and how much, then (DetailsStep) who is giving. */
 export function BecomeRayCard() {
   const t = useTranslations('support.becomeRay');
   const tPayments = useTranslations('payments');
@@ -28,19 +35,20 @@ export function BecomeRayCard() {
   const showAmountError = hasTriedToContinue && !isAllowedAmount(donationAmount);
 
   return (
-    <div className="flex flex-col gap-7" id="become-ray-form">
+    <div aria-labelledby="become-ray-title" className={CARD} id="become-ray-form" role="region">
       <div className="flex flex-col gap-3">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-amber-strong sm:text-sm">
-          {t('eyebrow')}
+        <p className="text-sm font-extrabold tracking-[0.04em] text-brand-gold">
+          {t(`eyebrow.${frequency}`)}
         </p>
 
-        <h2 className="w-fit pr-12 sm:pr-14 font-heading text-3xl font-black text-brand-navy sm:text-4xl lg:text-5xl">
-          {t.rich('title', {
-            mark: (chunks) => <span className="relative inline-block">{chunks}</span>,
-          })}
+        <h2
+          className="text-[clamp(24px,2.6vw,30px)] leading-[1.15] font-extrabold tracking-[0.3px] text-brand-blue"
+          id="become-ray-title"
+        >
+          {t('title')}
         </h2>
 
-        <div className="text-base leading-relaxed text-slate-600 sm:text-lg">
+        <div className="text-base leading-[1.65] text-ink-muted min-[640px]:text-[17px]">
           <p>{t('p1')}</p>
           <p>{t('p2')}</p>
         </div>
@@ -59,25 +67,14 @@ export function BecomeRayCard() {
           <AmountOptions frequency={frequency} onChange={setAmount} value={amount} />
 
           {amount === 'custom' ? (
-            <div className="flex flex-col gap-2">
-              <label className={labelClassName} htmlFor="ray-customAmount">
-                {t('customAmountLabel')}
-              </label>
-              <input
-                aria-describedby={showAmountError ? 'ray-customAmount-error' : undefined}
-                aria-invalid={showAmountError ? true : undefined}
-                className={`${inputClassName} lg:max-w-lg`}
-                id="ray-customAmount"
-                inputMode="numeric"
-                max={DONATION_LIMITS.max}
-                min={DONATION_LIMITS.min}
-                onChange={(event) => setCustomAmount(event.target.value)}
-                placeholder={t('customAmountPlaceholder')}
-                step={1}
-                type="number"
-                value={customAmount}
-              />
-            </div>
+            <CustomAmountField
+              label={t('customAmountLabel')}
+              onChange={setCustomAmount}
+              placeholder={t('customAmountPlaceholder')}
+              showError={showAmountError}
+              unit={t(`units.${frequency}`)}
+              value={customAmount}
+            />
           ) : null}
 
           <div aria-live="polite">
@@ -88,8 +85,8 @@ export function BecomeRayCard() {
             ) : null}
           </div>
 
-          <button
-            className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-brand-amber-strong px-8 py-4 text-base font-bold text-brand-navy shadow-sm transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-brand-amber hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber-strong lg:max-w-lg"
+          <RayCta
+            label={t(`cta.${frequency}`)}
             onClick={() => {
               if (isAllowedAmount(donationAmount)) {
                 setStep('details');
@@ -98,10 +95,7 @@ export function BecomeRayCard() {
               }
             }}
             type="button"
-          >
-            <span>{t('cta')}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
+          />
         </>
       )}
 

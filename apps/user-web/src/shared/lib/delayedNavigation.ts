@@ -19,3 +19,11 @@ export function shouldAnimateClick(click: ClickLike, reducedMotion: boolean) {
 
   return !(click.metaKey || click.ctrlKey || click.shiftKey || click.altKey);
 }
+
+/**
+ * The element id an in-page link points to (`#story` → `story`), or null for a link to
+ * another page. Such a link scrolls after its press animation instead of navigating.
+ */
+export function inPageTarget(href: string) {
+  return href.startsWith('#') && href.length > 1 ? decodeURIComponent(href.slice(1)) : null;
+}

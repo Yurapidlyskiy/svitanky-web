@@ -1,6 +1,8 @@
 import { ROUTES } from '@/shared/config/routes';
 
-import type { Project, ProjectFilter, ProjectStatus } from './types';
+import type { Project, ProjectStatus } from '@/shared/posts/types';
+
+import type { ProjectFilter } from './types';
 
 /** Tab order, and the order of the list under "all": what needs money now comes first. */
 const STATUS_ORDER: ProjectStatus[] = ['active', 'planned', 'completed'];
@@ -31,9 +33,5 @@ export function selectProjects(projects: Project[], filter: ProjectFilter): Proj
 export const REPORTS_HREF = `${ROUTES.news}?category=reports`;
 
 export function buildProjectsHref(filter: ProjectFilter): string {
-  const params = new URLSearchParams({ category: 'projects' });
-
-  if (filter !== 'all') params.set('status', filter);
-
-  return `${ROUTES.news}?${params.toString()}`;
+  return filter === 'all' ? ROUTES.support : `${ROUTES.support}?status=${filter}`;
 }

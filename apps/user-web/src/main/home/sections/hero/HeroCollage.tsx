@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
-import { HERO_PHOTO_SIZES, HERO_TILE, HERO_TILES } from './content';
+import { HERO_PHOTO_SIZES } from '@/shared/config/heroPhotos';
+
+import { HERO_TILE, HERO_TILES } from './content';
 
 /**
  * The decorative photo frame, in `--u` units: centred horizontally and hung from the top

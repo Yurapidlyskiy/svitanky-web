@@ -4,8 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 
 import { ROUTES } from '@/shared/config/routes';
 
-import type { NewsCategory, NewsItem } from './sections/news-feed/types';
-import type { Project, ProjectStatus } from './sections/projects-highlight/types';
+import type { NewsCategory, NewsItem, Project, ProjectStatus } from './types';
 
 export type PostRow = {
   id: string;
@@ -19,10 +18,10 @@ export type PostRow = {
   raised_amount: number | null;
 };
 
-export type NewsPosts = {
-  /** Every post, projects included: the "all" tab lists them as ordinary cards. */
+export type Posts = {
+  /** Every post, projects included: the news feed's "all" tab lists them as ordinary cards. */
   items: NewsItem[];
-  /** Project posts in the shape of the projects tab's own card. */
+  /** Project posts in the shape of the support page's project card. */
   projects: Project[];
   failed: boolean;
 };
@@ -68,10 +67,14 @@ export function toProject(row: PostRow, supabaseUrl: string): Project | null {
   };
 }
 
-const EMPTY: NewsPosts = { items: [], projects: [], failed: false };
+const EMPTY: Posts = { items: [], projects: [], failed: false };
 
-/** Public read through RLS with the publishable key. No session: visitors have none. */
-export async function loadNewsPosts(): Promise<NewsPosts> {
+/**
+ * The site's posts, written in admin-web: the news page lists them, the support page shows
+ * the projects. Public read through RLS with the publishable key. No session: visitors
+ * have none.
+ */
+export async function loadPosts(): Promise<Posts> {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_ANON_KEY;
   if (!url || !key) return EMPTY;
@@ -86,7 +89,7 @@ export async function loadNewsPosts(): Promise<NewsPosts> {
     .overrideTypes<PostRow[], { merge: false }>();
 
   if (error) {
-    console.error('[news] posts load failed', { code: error.code });
+    console.error('[posts] load failed', { code: error.code });
     return { ...EMPTY, failed: true };
   }
 

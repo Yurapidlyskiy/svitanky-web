@@ -1,6 +1,8 @@
 import Image from 'next/image';
 
-import { HERO_PHOTO_SIZES, type HeroStripPhoto } from './content';
+import { HERO_PHOTO_SIZES } from '@/shared/config/heroPhotos';
+
+import type { HeroStripPhoto } from './content';
 
 type HeroStripProps = {
   /** Top: above the copy. Bottom: below it, running on into the arc zone. */

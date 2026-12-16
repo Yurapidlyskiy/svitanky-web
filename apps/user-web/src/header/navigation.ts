@@ -13,6 +13,11 @@ export const primaryNavigation: NavigationItem[] = [
   { href: ROUTES.activities, labelKey: 'activities' },
 ];
 
+/** Whether a menu item leads to the current page or one of its subpages. */
+export function isActiveNavigationItem(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export type HeaderAction = {
   href: string;
   /** Key under `header.actions` in the messages. */

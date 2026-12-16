@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { loadNewsPosts, type PostRow, toNewsItem, toProject } from './newsPosts';
+import { loadPosts, type PostRow, toNewsItem, toProject } from './posts';
 
 const SUPABASE_URL = 'https://example.supabase.co';
 const IMAGE_SRC = `${SUPABASE_URL}/storage/v1/object/public/post-images/2026/photo.jpg`;
@@ -71,19 +71,19 @@ describe('toProject', () => {
   });
 });
 
-describe('loadNewsPosts', () => {
+describe('loadPosts', () => {
   it('is an empty feed, not a failure, without Supabase settings', async () => {
     vi.stubEnv('SUPABASE_URL', '');
     vi.stubEnv('SUPABASE_ANON_KEY', '');
 
-    await expect(loadNewsPosts()).resolves.toEqual({ items: [], projects: [], failed: false });
+    await expect(loadPosts()).resolves.toEqual({ items: [], projects: [], failed: false });
   });
 
   it('splits the rows into feed items and projects', async () => {
     stubConfigured();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json([article, project])));
 
-    const posts = await loadNewsPosts();
+    const posts = await loadPosts();
 
     expect(posts.items.map((item) => item.id)).toEqual(['a', 'b']);
     expect(posts.projects.map((item) => item.id)).toEqual(['b']);
@@ -99,6 +99,6 @@ describe('loadNewsPosts', () => {
     );
     vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    await expect(loadNewsPosts()).resolves.toEqual({ items: [], projects: [], failed: true });
+    await expect(loadPosts()).resolves.toEqual({ items: [], projects: [], failed: true });
   });
 });

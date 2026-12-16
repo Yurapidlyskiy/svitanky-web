@@ -10,6 +10,7 @@ import { useDonationCheckout } from '@/shared/payments/donation/useDonationCheck
 import { TurnstileWidget } from '@/shared/payments/turnstile/TurnstileWidget';
 import { billingDay } from '@/shared/payments/schedule';
 
+import { RayCta } from './RayCta';
 import type { RayFrequency } from './types';
 
 type DetailsStepProps = {
@@ -44,15 +45,15 @@ export function DetailsStep({ amount, frequency, onChange }: DetailsStepProps) {
       <input name="amount" type="hidden" value={amount} />
       <input name="frequency" type="hidden" value={frequency} />
 
-      <div className="flex flex-col gap-2 rounded-2xl border-2 border-brand-amber-strong bg-brand-amber/15 px-5 py-4">
+      <div className="flex flex-col gap-2 rounded-[18px] bg-brand-yellow-wash px-5 py-4 shadow-[0_0_0_2.5px_var(--color-brand-yellow)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="font-heading text-lg font-black text-brand-navy sm:text-xl">
+          <p className="text-lg font-extrabold text-brand-blue sm:text-xl">
             {t(frequency === 'monthly' ? 'checkout.summary.monthly' : 'checkout.summary.oneTime', {
               amount,
             })}
           </p>
           <button
-            className="text-sm font-bold text-brand-navy underline decoration-brand-sky underline-offset-2 hover:decoration-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+            className="cursor-pointer text-sm font-bold text-brand-blue underline decoration-brand-sky underline-offset-2 hover:decoration-brand-blue focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-blue"
             onClick={onChange}
             type="button"
           >
@@ -60,7 +61,7 @@ export function DetailsStep({ amount, frequency, onChange }: DetailsStepProps) {
           </button>
         </div>
         {frequency === 'monthly' ? (
-          <p className="text-sm text-slate-600">{t('checkout.monthlyNote', { day: chargeDay })}</p>
+          <p className="text-sm text-ink-muted">{t('checkout.monthlyNote', { day: chargeDay })}</p>
         ) : null}
       </div>
 
@@ -75,16 +76,13 @@ export function DetailsStep({ amount, frequency, onChange }: DetailsStepProps) {
         {error ? <p className={errorClassName}>{tPayments(`errors.${error}`)}</p> : null}
       </div>
 
-      <button
-        className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-brand-amber-strong px-8 py-4 text-base font-bold text-brand-navy shadow-sm transition-[background-color,box-shadow,transform] duration-200 ease-out enabled:hover:bg-brand-amber enabled:hover:shadow-md enabled:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber-strong enabled:cursor-pointer disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none lg:max-w-lg lg:self-center"
+      <RayCta
         disabled={isPending || !hasConsent}
+        label={isPending ? tPayments('form.submitting') : t('checkout.submit')}
         type="submit"
-      >
-        <span>{isPending ? tPayments('form.submitting') : t('checkout.submit')}</span>
-        <span aria-hidden="true">&rarr;</span>
-      </button>
+      />
 
-      <p className="text-sm leading-snug text-slate-500">{tPayments('form.secureNote')}</p>
+      <p className="text-sm leading-snug text-ink-muted">{tPayments('form.secureNote')}</p>
     </form>
   );
 }

@@ -3,8 +3,11 @@ import { useTranslations } from 'next-intl';
 import { RAY_FREQUENCIES } from './content';
 import type { RayFrequency } from './types';
 
+// Native radios, visually hidden: the label is the segment. Full width on phones, where
+// the two segments share ~300px: tighter padding and text, so neither spills out.
 const tabClassName =
-  'flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-bold transition-colors sm:text-base has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-navy';
+  'flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-[15px] font-bold transition-[background-color,color] duration-[250ms] min-[640px]:flex-none min-[640px]:gap-2.5 min-[640px]:px-6 min-[640px]:text-base ' +
+  'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-blue';
 
 type FrequencyTabsProps = {
   onChange: (frequency: RayFrequency) => void;
@@ -15,19 +18,17 @@ export function FrequencyTabs({ onChange, value }: FrequencyTabsProps) {
   const t = useTranslations('support.becomeRay');
 
   return (
-    <fieldset className="w-full rounded-full border border-brand-sky-pale/70 bg-white p-1.5 sm:w-fit">
+    <fieldset className="w-full self-start rounded-full bg-white p-[5px] shadow-[0_0_0_1px_var(--color-pill-ring)] min-[640px]:w-auto">
       <legend className="sr-only">{t('frequencyLegend')}</legend>
 
-      <div className="flex gap-1.5">
+      <div className="flex gap-1">
         {RAY_FREQUENCIES.map((option) => {
           const isSelected = option === value;
 
           return (
             <label
               className={`${tabClassName} ${
-                isSelected
-                  ? 'bg-brand-navy text-white'
-                  : 'text-slate-500 hover:bg-brand-sky-mist hover:text-brand-navy'
+                isSelected ? 'bg-brand-blue text-white' : 'text-ink-muted hover:text-brand-blue'
               }`}
               key={option}
             >
@@ -42,17 +43,15 @@ export function FrequencyTabs({ onChange, value }: FrequencyTabsProps) {
 
               <svg
                 aria-hidden="true"
-                className="size-5 shrink-0"
+                className="size-[18px] shrink-0"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
                 viewBox="0 0 24 24"
               >
-                <path
-                  d="M12 20.3 4.6 13a4.7 4.7 0 0 1 0-6.6 4.6 4.6 0 0 1 6.6 0l.8.8.8-.8a4.6 4.6 0 0 1 6.6 0 4.7 4.7 0 0 1 0 6.6Z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <path d="M12 20s-7.5-4.6-9.6-9.2C1 7.6 3 4 6.6 4c2.1 0 3.6 1.2 5.4 3.2C13.8 5.2 15.3 4 17.4 4 21 4 23 7.6 21.6 10.8 19.5 15.4 12 20 12 20z" />
               </svg>
 
               {t(`frequencies.${option}`)}

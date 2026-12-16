@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildProjectsHref, formatAmount, parseProjectFilter, selectProjects } from './lib';
-import type { Project, ProjectStatus } from './types';
+import type { Project, ProjectStatus } from '@/shared/posts/types';
 
 const project = (id: string, status: ProjectStatus): Project => ({
   description: '',
@@ -74,9 +74,9 @@ describe('selectProjects', () => {
 
 describe('buildProjectsHref', () => {
   it.each([
-    ['all', '/news?category=projects'],
-    ['active', '/news?category=projects&status=active'],
-    ['completed', '/news?category=projects&status=completed'],
+    ['all', '/support'],
+    ['active', '/support?status=active'],
+    ['completed', '/support?status=completed'],
   ] as const)('%s → %s', (filter, href) => {
     expect(buildProjectsHref(filter)).toBe(href);
   });

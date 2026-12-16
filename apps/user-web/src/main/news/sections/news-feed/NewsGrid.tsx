@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import { NewsCard } from './NewsCard';
-import type { NewsItem } from './types';
+import type { NewsItem } from '@/shared/posts/types';
 
 type NewsGridProps = {
   items: NewsItem[];

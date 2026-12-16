@@ -1,41 +1,36 @@
-import { useTranslations } from 'next-intl';
+import { montserrat } from '@/shared/fonts/montserrat';
 
-import { PageHero, StatsBar } from '@/shared/ui';
+import { HeroComposition } from './HeroComposition';
+import { HeroCopy } from './HeroCopy';
 
-import { HERO_FOCUS, HERO_IMAGE } from './content';
-import { HeroLede } from './HeroLede';
-import { HeroTitle } from './HeroTitle';
-import { SunEmblem } from './SunEmblem';
-import { useHeroStats } from './useHeroStats';
+// 1240px column, copy left and the composition right from 900px (the picture gets the
+// wider share); one column below it, the copy first.
+const GRID =
+  'mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-10 px-5 pt-8 pb-12 min-[600px]:px-8 ' +
+  'min-[900px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] min-[1100px]:gap-14';
 
+/**
+ * The about first screen, built like the home one: the section slides up under the
+ * transparent header, so both share one ground, and fills at least the screen, its
+ * content centred. Below that it runs on for `--arc-h` more (`ARC_HEIGHT` on the page),
+ * where the story section's cream arc rises over it.
+ */
 export function HeroSection() {
-  const t = useTranslations('about.hero');
-  const stats = useHeroStats();
-
   return (
-    <div id="about-hero">
-      <PageHero
-        focus={HERO_FOCUS}
-        image={HERO_IMAGE}
-        label={t('label')}
-        overlay={
-          <div className="absolute inset-0 bg-linear-to-r from-sand/60 via-sand/30 via-40% to-transparent to-60%" />
-        }
-      >
-        <HeroTitle className="text-[clamp(2rem,8.5vw,2.75rem)] lg:max-w-xl lg:text-6xl" />
+    <section
+      aria-labelledby="about-hero-title"
+      className={`${montserrat.variable} font-montserrat isolate -mt-(--site-header-height) overflow-x-clip bg-page-hero pb-(--arc-h)`}
+    >
+      <div className="flex min-h-first-screen flex-col">
+        <div className="h-(--site-header-height) flex-none" />
 
-        <HeroLede className="text-base leading-relaxed text-slate-700 lg:mt-6 lg:max-w-xl lg:text-lg lg:leading-8" />
-
-        <div className="mt-10 hidden w-full max-w-2xl lg:block">
-          <StatsBar stats={stats} />
+        <div className="flex flex-1 items-center">
+          <div className={GRID}>
+            <HeroCopy />
+            <HeroComposition />
+          </div>
         </div>
-      </PageHero>
-
-      {/* On mobile the stats sit below the first screen, so the photo keeps its room. */}
-      <div className="relative bg-canvas px-6 pt-4 pb-10 lg:hidden">
-        <StatsBar stats={stats} />
-        <SunEmblem className="pointer-events-none absolute top-1 right-4 h-20 w-[62px] opacity-90" />
       </div>
-    </div>
+    </section>
   );
 }

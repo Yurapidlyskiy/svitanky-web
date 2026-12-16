@@ -128,13 +128,27 @@ test('news shows posts from the database, with a badge and a read link', async (
   await expect(page.getByText('Новина із бази 1')).toBeHidden();
 });
 
-test('a project gets its own card with progress in the projects tab', async ({ page }) => {
-  await page.goto('/news?category=projects');
+test('a project gets its own card with progress on the support page', async ({ page }) => {
+  await page.goto('/support');
 
   const card = page.getByRole('article').filter({ hasText: 'Проєкт із бази' });
   await expect(card).toBeVisible();
   await expect(card.getByText('Збір триває')).toBeVisible();
   await expect(card.getByText('25 %')).toBeVisible();
+});
+
+test('the old projects tab on the news page leads to the support page', async ({ page }) => {
+  await page.goto('/news?category=projects&status=active');
+
+  await expect(page).toHaveURL('/support?status=active#projects');
+  await expect(page.getByRole('navigation', { name: 'Категорії новин' })).toHaveCount(0);
+});
+
+test('the news tabs have no projects tab', async ({ page }) => {
+  await page.goto('/news');
+
+  const tabs = page.getByRole('navigation', { name: 'Категорії новин' });
+  await expect(tabs.getByRole('link', { name: 'Проєкти' })).toHaveCount(0);
 });
 
 test('the footer has no links to missing pages', async ({ page, request }) => {

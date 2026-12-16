@@ -1,25 +1,11 @@
-export type NewsCategory = 'news' | 'announcements' | 'reports' | 'camps' | 'projects';
+import type { NewsCategory } from '@/shared/posts/types';
 
-export type NewsFilter = 'all' | NewsCategory;
+/**
+ * The feed's tabs. Projects have no tab here: they live on the support page, under the
+ * donation form. Their posts still show in "all" as ordinary cards.
+ */
+export type NewsFilter = 'all' | Exclude<NewsCategory, 'projects'>;
 
-export type NewsItem = {
-  id: string;
-  category: NewsCategory;
-  title: string;
-  excerpt: string;
-  /** ISO date (YYYY-MM-DD) — the source of truth for sorting and display. */
-  publishedAt: string;
-  image: { src: string; alt: string };
-  href: string;
-};
-
-export const NEWS_FILTERS: NewsFilter[] = [
-  'all',
-  'news',
-  'announcements',
-  'camps',
-  'projects',
-  'reports',
-];
+export const NEWS_FILTERS: NewsFilter[] = ['all', 'news', 'announcements', 'camps', 'reports'];
 
 // Tab labels (plural) are in `news.feed.filters`, card badges (singular) in `news.feed.badges`.

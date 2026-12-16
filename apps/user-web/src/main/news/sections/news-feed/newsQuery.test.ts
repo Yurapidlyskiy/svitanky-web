@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildNewsHref, filterNewsItems, formatNewsDate, parseNewsFilter } from './newsQuery';
-import type { NewsCategory, NewsItem } from './types';
+import type { NewsCategory, NewsItem } from '@/shared/posts/types';
+
+import {
+  buildNewsHref,
+  filterNewsItems,
+  formatNewsDate,
+  parseNewsFilter,
+  projectsTabRedirect,
+} from './newsQuery';
 
 function newsItem(id: number, category: NewsCategory, publishedAt: string): NewsItem {
   return {
@@ -25,7 +32,7 @@ const ITEMS = Array.from({ length: 14 }, (_, index) =>
 );
 
 describe('parseNewsFilter', () => {
-  it.each(['news', 'announcements', 'reports', 'camps', 'projects'])('accepts %s', (value) => {
+  it.each(['news', 'announcements', 'reports', 'camps'])('accepts %s', (value) => {
     expect(parseNewsFilter(value)).toBe(value);
   });
 
@@ -70,5 +77,24 @@ describe('buildNewsHref', () => {
 describe('formatNewsDate', () => {
   it('formats an ISO date as DD.MM.YYYY', () => {
     expect(formatNewsDate('2026-03-09')).toBe('09.03.2026');
+  });
+});
+
+describe('projectsTabRedirect', () => {
+  it('sends the old projects tab to the support page', () => {
+    expect(projectsTabRedirect('projects', undefined)).toBe('/support#projects');
+  });
+
+  it('keeps the status filter, encoded', () => {
+    expect(projectsTabRedirect('projects', 'active')).toBe('/support?status=active#projects');
+    expect(projectsTabRedirect(['projects'], ['planned', 'x'])).toBe(
+      '/support?status=planned#projects'
+    );
+    expect(projectsTabRedirect('projects', '<a&b>')).toBe('/support?status=%3Ca%26b%3E#projects');
+  });
+
+  it('leaves every other tab alone', () => {
+    expect(projectsTabRedirect(undefined, undefined)).toBeNull();
+    expect(projectsTabRedirect('camps', 'active')).toBeNull();
   });
 });

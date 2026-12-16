@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Link } from '@/shared/i18n/navigation';
 
 import { formatNewsDate } from './newsQuery';
-import type { NewsItem } from './types';
+import type { NewsItem } from '@/shared/posts/types';
 
 type NewsCardProps = {
   item: NewsItem;
