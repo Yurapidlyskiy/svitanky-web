@@ -5,8 +5,8 @@ import { setRouteLocale } from '@/shared/i18n/routeLocale';
 
 export const generateMetadata = pageMetadata('support', ROUTES.support);
 
-export default async function Route({ params }: PageProps<'/[locale]/support'>) {
+export default async function Route({ params, searchParams }: PageProps<'/[locale]/support'>) {
   await setRouteLocale(params);
 
-  return <SupportPage />;
+  return <SupportPage searchParams={await searchParams} />;
 }

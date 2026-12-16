@@ -1,12 +1,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 
-import { ROUTES } from '@/shared/config/routes';
 import { Link } from '@/shared/i18n/navigation';
 import { calculateProgress } from '@/shared/lib/progress';
 
 import { formatAmount } from './lib';
-import type { Project, ProjectStatus } from './types';
+import type { Project, ProjectStatus } from '@/shared/posts/types';
 
 /** A closed project is greyed out: still readable, clearly not asking for money. */
 const STATUS_CLASS: Record<
@@ -44,7 +43,7 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const t = useTranslations('news.projectsHighlight');
+  const t = useTranslations('support.projects');
   const locale = useLocale();
   const percent = calculateProgress(project.raised, project.goal);
   const style = STATUS_CLASS[project.status];
@@ -96,12 +95,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <div className="flex flex-wrap gap-3">
             {project.status === 'active' ? (
               <>
-                <Link
+                {/* Up to the donation card on this page. */}
+                <a
                   className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-6 py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-200 ease-out hover:scale-105 hover:bg-amber-500 active:scale-95"
-                  href={ROUTES.support}
+                  href="#become-ray"
                 >
                   {t('support')} <span aria-hidden="true">›</span>
-                </Link>
+                </a>
                 <Link
                   className={`${OUTLINE_LINK_CLASS} border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white`}
                   href={project.href}

@@ -10,7 +10,7 @@ type ProjectStatusFilterProps = {
 };
 
 export function ProjectStatusFilter({ activeFilter }: ProjectStatusFilterProps) {
-  const t = useTranslations('news.projectsHighlight');
+  const t = useTranslations('support.projects');
 
   return (
     <nav

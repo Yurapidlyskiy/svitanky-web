@@ -7,7 +7,7 @@ import { BecomeRayCard } from './BecomeRayCard';
 export function BecomeRaySection() {
   return (
     <section
-      className="relative z-3 -mt-(--overlap) px-4 pb-20 min-[640px]:px-8 min-[640px]:pb-[120px]"
+      className="relative z-3 -mt-(--overlap) px-4 pb-16 min-[640px]:px-8 min-[640px]:pb-20"
       id="become-ray"
     >
       <BecomeRayCard />

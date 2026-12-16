@@ -1,12 +1,13 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
+import type { NewsItem } from '@/shared/posts/types';
 import { Section } from '@/shared/ui';
 
 import { NewsFilterTabs } from './NewsFilterTabs';
 import { NewsGrid } from './NewsGrid';
 import { NEWS_FEED_ID } from './newsQuery';
-import type { NewsFilter, NewsItem } from './types';
+import type { NewsFilter } from './types';
 
 type NewsFeedSectionProps = {
   activeFilter: NewsFilter;
@@ -15,8 +16,6 @@ type NewsFeedSectionProps = {
   items: NewsItem[];
   /** The posts could not be fetched: the grid says so instead of "nothing here yet". */
   loadFailed: boolean;
-  /** Hide the article grid — e.g. the projects highlight replaces it entirely. */
-  showGrid?: boolean;
 };
 
 export function NewsFeedSection({
@@ -24,7 +23,6 @@ export function NewsFeedSection({
   highlight,
   items,
   loadFailed,
-  showGrid = true,
 }: NewsFeedSectionProps) {
   const t = useTranslations('news.feed');
 
@@ -39,17 +37,15 @@ export function NewsFeedSection({
 
       {highlight}
 
-      {showGrid ? (
-        // Dims while the next tab loads; the key replays the fade when it arrives.
-        <div className="mx-auto w-full max-w-7xl transition-opacity duration-200" data-news-grid>
-          <div
-            className="animate-in fade-in duration-200 motion-reduce:animate-none"
-            key={activeFilter}
-          >
-            <NewsGrid items={items} loadFailed={loadFailed} />
-          </div>
+      {/* Dims while the next tab loads; the key replays the fade when it arrives. */}
+      <div className="mx-auto w-full max-w-7xl transition-opacity duration-200" data-news-grid>
+        <div
+          className="animate-in fade-in duration-200 motion-reduce:animate-none"
+          key={activeFilter}
+        >
+          <NewsGrid items={items} loadFailed={loadFailed} />
         </div>
-      ) : null}
+      </div>
     </Section>
   );
 }
