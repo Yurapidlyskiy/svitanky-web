@@ -29,7 +29,7 @@ export function HeroComposition() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto aspect-[600/560] w-full max-w-[520px] min-[900px]:max-w-none max-[599px]:max-w-none"
+      className="relative mx-auto aspect-[600/560] w-full max-w-[600px] min-[900px]:max-w-none max-[599px]:max-w-none"
     >
       <div className="absolute top-[-10.71%] left-[20%] aspect-square w-[66.67%] rounded-full bg-[radial-gradient(closest-side,rgb(255_193_72/0.34),rgb(255_193_72/0.12)_60%,rgb(255_193_72/0))]" />
 

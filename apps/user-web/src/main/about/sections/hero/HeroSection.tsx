@@ -3,11 +3,11 @@ import { montserrat } from '@/shared/fonts/montserrat';
 import { HeroComposition } from './HeroComposition';
 import { HeroCopy } from './HeroCopy';
 
-// 1240px column, copy left and the composition right from 900px; one column below it,
-// the copy first.
+// 1240px column, copy left and the composition right from 900px (the picture gets the
+// wider share); one column below it, the copy first.
 const GRID =
   'mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-10 px-5 pt-8 pb-12 min-[600px]:px-8 ' +
-  'min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[1100px]:gap-14';
+  'min-[900px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] min-[1100px]:gap-14';
 
 /**
  * The about first screen, built like the home one: the section slides up under the

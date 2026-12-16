@@ -15,7 +15,7 @@ import { HERO_HOUSE_PHOTO, HERO_SUN, HOUSE_PATH } from './content';
 export function HouseFrame() {
   return (
     // Floats the slowest and the least of all (globals.css `.hero-float`).
-    <div className="hero-float absolute top-[16.07%] left-[16.67%] aspect-[440/400] w-[73.33%] drop-shadow-[0_26px_24px_rgb(27_93_141/0.24)] [--float-amp:-5px] [--float-delay:-0.6s] [--float-duration:8s]">
+    <div className="hero-float absolute top-[12.5%] left-[13%] aspect-[440/400] w-[80.67%] drop-shadow-[0_26px_24px_rgb(27_93_141/0.24)] [--float-amp:-5px] [--float-delay:-0.6s] [--float-duration:8s]">
       <svg className="absolute inset-0 size-full fill-white" viewBox="0 0 440 400">
         <path d={HOUSE_PATH} />
       </svg>
