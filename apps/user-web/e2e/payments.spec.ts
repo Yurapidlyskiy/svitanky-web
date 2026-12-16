@@ -123,9 +123,10 @@ async function startRay(
     await card.locator(`input[name="amount"][value="${amount}"]`).check({ force: true });
   } else {
     await card.locator('input[name="amount"][value="custom"]').check({ force: true });
-    await card.getByLabel('Введіть суму').fill(String(amount.custom));
+    await card.getByLabel('Своя сума').fill(String(amount.custom));
   }
-  await card.getByRole('button', { name: /Стати Променем/ }).click();
+  // The call to action follows the frequency: "Стати Променем" monthly, "Підтримати" once.
+  await card.getByRole('button', { name: /Стати Променем|Підтримати/ }).click();
   await fillDonor(card);
 
   return card;
@@ -266,7 +267,7 @@ test.describe('"Become a Ray" card on the support page', () => {
 
     await whenHydrated(card);
     await card.locator('input[name="amount"][value="custom"]').check({ force: true });
-    await card.getByLabel('Введіть суму').fill('5');
+    await card.getByLabel('Своя сума').fill('5');
     await card.getByRole('button', { name: /Стати Променем/ }).click();
 
     await expect(card.getByText(/Вкажіть суму від 20 до 100\s000 грн\./)).toBeVisible();

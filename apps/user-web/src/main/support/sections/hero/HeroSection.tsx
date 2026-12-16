@@ -1,30 +1,44 @@
 import { useTranslations } from 'next-intl';
 
-import { PageHero } from '@/shared/ui';
+import { Horizon } from '@/shared/ui';
 
-import { HERO_FOCUS, HERO_IMAGE } from './content';
-import { HeroActions } from './HeroActions';
-import { HeroEyebrow } from './HeroEyebrow';
-import { HeroSubtitle } from './HeroSubtitle';
-import { HeroTitle } from './HeroTitle';
+// A warm sunrise behind the donation card: it lights up from under the card's top half.
+const SUNRISE =
+  'pointer-events-none absolute top-[calc(var(--site-header-height)+356px)] left-1/2 size-[420px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_193_72/0.42),rgb(255_193_72/0.14)_62%,rgb(255_193_72/0))] min-[640px]:size-[700px]';
 
+/**
+ * The support page's head: eyebrow, title and lede on the page ground. Like the home and
+ * about heroes it slides up under the transparent header, so both share one ground. It runs on for
+ * `--overlap` (plus 56–96px of air under the lede) below the copy, where the donation card
+ * sits — `BecomeRaySection` pulls itself up by `--overlap`; the cream arc closes the hero
+ * at the bottom, behind the card's middle.
+ */
 export function HeroSection() {
   const t = useTranslations('support.hero');
 
   return (
-    <PageHero
-      contentClassName="lg:-top-12 lg:gap-8 xl:px-[100px]"
-      focus={HERO_FOCUS}
-      image={HERO_IMAGE}
-      label={t('label')}
+    <section
+      aria-labelledby="support-hero-title"
+      className="relative isolate -mt-(--site-header-height) overflow-hidden bg-page-hero px-4 pt-[calc(var(--site-header-height)+56px)] pb-[calc(var(--overlap)+56px)] min-[640px]:px-8 min-[640px]:pb-[calc(var(--overlap)+72px)] lg:pb-[calc(var(--overlap)+96px)]"
     >
-      <HeroEyebrow />
+      <div aria-hidden="true" className={SUNRISE} />
 
-      <HeroTitle className="text-[clamp(2.25rem,10vw,3.25rem)] lg:w-fit lg:-rotate-2 lg:text-[clamp(2.75rem,8vw,4.75rem)]" />
+      <div className="relative mx-auto flex max-w-[720px] flex-col items-center gap-5 text-center">
+        <p className="text-base font-bold text-brand-gold">{t('eyebrow')}</p>
+        <h1
+          className="text-[clamp(30px,4vw,46px)] leading-[1.12] font-extrabold tracking-[0.5px] text-brand-blue"
+          id="support-hero-title"
+        >
+          {t('title')}
+        </h1>
+        <p className="max-w-[520px] text-[17px] leading-[1.6] text-ink min-[640px]:text-xl">
+          {t('subtitle')}
+        </p>
+      </div>
 
-      <HeroSubtitle className="text-base font-medium leading-snug text-brand-navy lg:max-w-md lg:text-xl lg:text-brand-navy-muted" />
-
-      <HeroActions className="mt-1 flex w-full max-w-xs flex-col gap-3 lg:mt-0 lg:w-auto lg:max-w-none lg:flex-row lg:flex-wrap lg:gap-4" />
-    </PageHero>
+      <div className="absolute inset-x-0 bottom-0 h-(--arc-h)">
+        <Horizon />
+      </div>
+    </section>
   );
 }

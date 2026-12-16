@@ -33,6 +33,10 @@
   --color-brand-sky-wash: #eaf4fc;
   --color-brand-sky-band: #e3ecfa;
   --color-ink: #1e2b35;
+  /* Dark gold on light grounds only: eyebrows, the chosen amount. */
+  --color-brand-gold: #a86e00;
+  /* The chosen amount's ground (support card). */
+  --color-brand-yellow-wash: #fff6e0;
   --color-ink-muted: #586974;
   --color-pill-ring: #e1effa;
   --color-pill-shadow: #d9ebf8;
@@ -94,9 +98,9 @@ section[id] {
   min-height: 100svh;
 }
 
-/* The about first screen's ground, under the header and the photo composition: a little
-   wider and higher than the home one, around the copy and the house. */
-@utility bg-about-hero {
+/* The ground of the about and support heroes: a little wider and higher than the home
+   one, around the copy (and the about page's house). */
+@utility bg-page-hero {
   background: radial-gradient(
     ellipse 60% 70% at 50% 45%,
     var(--color-canvas) 0%,

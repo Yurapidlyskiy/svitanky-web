@@ -12,6 +12,3 @@ export const TRUST_POINTS = [
   { icon: 'heart', id: 'cancel' },
   { icon: 'community', id: 'friend' },
 ] as const satisfies { icon: TrustPointIcon; id: string }[];
-
-export const RAYS_COUNT = 347;
-export const RAYS_GOAL = 1000;

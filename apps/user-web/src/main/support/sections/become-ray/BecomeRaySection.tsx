@@ -1,19 +1,16 @@
-import { useTranslations } from 'next-intl';
-
-import { Section } from '@/shared/ui';
-
 import { BecomeRayCard } from './BecomeRayCard';
-import { RaysCountCard } from './RaysCountCard';
 
+/**
+ * The donation card, pulled up by `--overlap` (SupportPage) so it sits on the hero's arc:
+ * half on the hero, half on the cream ground. Above the arc in the stacking order.
+ */
 export function BecomeRaySection() {
-  const t = useTranslations('support.becomeRay');
-
   return (
-    <Section aria-label={t('label')} className="py-14 lg:py-20" id="become-ray">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
-        <BecomeRayCard />
-        <RaysCountCard />
-      </div>
-    </Section>
+    <section
+      className="relative z-3 -mt-(--overlap) px-4 pb-20 min-[640px]:px-8 min-[640px]:pb-[120px]"
+      id="become-ray"
+    >
+      <BecomeRayCard />
+    </section>
   );
 }

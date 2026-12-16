@@ -4,11 +4,16 @@ import { PRESET_AMOUNTS } from '@/shared/config/support';
 
 import type { RayAmount, RayFrequency } from './types';
 
+// Native radios, visually hidden: the label is the tile.
 const optionClassName =
-  'flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-2 py-4 text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-navy';
+  'flex min-h-[76px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[18px] px-2 text-center transition-[box-shadow,background-color] duration-200 min-[640px]:min-h-[92px] ' +
+  'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-brand-blue';
 
-const selectedClassName = 'border-brand-amber-strong bg-brand-amber/15';
-const idleClassName = 'border-brand-sky-pale/70 bg-white hover:border-brand-amber';
+const selectedClassName = 'bg-brand-yellow-wash shadow-[0_0_0_2.5px_var(--color-brand-yellow)]';
+const idleClassName =
+  'bg-white shadow-[0_0_0_1.5px_var(--color-pill-shadow)] hover:shadow-[0_0_0_1.5px_var(--color-brand-sky-soft)]';
+
+const textTone = (isSelected: boolean) => (isSelected ? 'text-brand-gold' : 'text-brand-blue');
 
 type AmountOptionsProps = {
   frequency: RayFrequency;
@@ -16,17 +21,16 @@ type AmountOptionsProps = {
   value: RayAmount;
 };
 
+/** Five on a row, three on tablets, two on phones — there "Other amount" takes a row. */
 export function AmountOptions({ frequency, onChange, value }: AmountOptionsProps) {
   const t = useTranslations('support.becomeRay');
-  const customClassName = `text-sm font-bold leading-tight sm:text-base ${
-    value === 'custom' ? 'text-brand-amber-strong' : 'text-brand-navy'
-  }`;
+  const isCustom = value === 'custom';
 
   return (
     <fieldset>
       <legend className="sr-only">{t('amountLegend')}</legend>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 min-[640px]:grid-cols-3 lg:grid-cols-5">
         {PRESET_AMOUNTS.map((amount) => {
           const isSelected = amount === value;
 
@@ -45,24 +49,24 @@ export function AmountOptions({ frequency, onChange, value }: AmountOptionsProps
               />
 
               <span
-                className={`font-heading text-xl font-black sm:text-2xl ${
-                  isSelected ? 'text-brand-amber-strong' : 'text-brand-navy'
-                }`}
+                className={`text-[22px] leading-none font-extrabold min-[640px]:text-[26px] ${textTone(isSelected)}`}
               >
                 {amount}
               </span>
-              <span className="text-xs text-slate-500">{t(`units.${frequency}`)}</span>
+              <span className="text-[13px] font-semibold text-ink-muted">
+                {t(`units.${frequency}`)}
+              </span>
             </label>
           );
         })}
 
         <label
-          className={`${optionClassName} col-span-2 sm:col-span-1 ${
-            value === 'custom' ? selectedClassName : idleClassName
+          className={`${optionClassName} col-span-2 min-[640px]:col-span-1 ${
+            isCustom ? selectedClassName : idleClassName
           }`}
         >
           <input
-            checked={value === 'custom'}
+            checked={isCustom}
             className="sr-only"
             name="amount"
             onChange={() => onChange('custom')}
@@ -70,9 +74,11 @@ export function AmountOptions({ frequency, onChange, value }: AmountOptionsProps
             value="custom"
           />
 
-          {t.rich('customAmount', {
-            line: (chunks) => <span className={customClassName}>{chunks}</span>,
-          })}
+          <span className={`text-[17px] leading-[1.25] font-bold ${textTone(isCustom)}`}>
+            {t.rich('customAmount', {
+              line: (chunks) => <span className="block">{chunks}</span>,
+            })}
+          </span>
         </label>
       </div>
     </fieldset>

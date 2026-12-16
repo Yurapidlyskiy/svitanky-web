@@ -19,7 +19,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="about-hero-title"
-      className={`${montserrat.variable} font-montserrat isolate -mt-(--site-header-height) overflow-x-clip bg-about-hero pb-(--arc-h)`}
+      className={`${montserrat.variable} font-montserrat isolate -mt-(--site-header-height) overflow-x-clip bg-page-hero pb-(--arc-h)`}
     >
       <div className="flex min-h-first-screen flex-col">
         <div className="h-(--site-header-height) flex-none" />
