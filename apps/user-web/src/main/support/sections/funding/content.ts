@@ -1,5 +1,12 @@
-// Titles, descriptions and alt texts live in the messages under `support.funding.items.<id>`.
-export const FUNDING_ITEMS = [
+import type { FundingAccent, FundingIconName } from './types';
+
+// Titles and descriptions live in the messages under `support.funding.items.<id>`.
+export const FUNDING_ITEMS: {
+  accent: FundingAccent;
+  icon: FundingIconName;
+  id: 'camps' | 'community' | 'education' | 'home' | 'weekends';
+  image?: string;
+}[] = [
   {
     accent: 'amber',
     icon: 'people',
@@ -12,7 +19,7 @@ export const FUNDING_ITEMS = [
     id: 'camps',
     image: '/assets/images/activities/camps-activity.JPG',
   },
-  { accent: 'green', icon: 'home-heart', id: 'home', image: '/assets/images/shared/poster-3.jpg' },
+  { accent: 'sky', icon: 'home-heart', id: 'home', image: '/assets/images/shared/poster-3.jpg' },
   { accent: 'navy', icon: 'book', id: 'education' },
-  { accent: 'green', icon: 'chat', id: 'community' },
-] as const;
+  { accent: 'amber', icon: 'chat', id: 'community' },
+];

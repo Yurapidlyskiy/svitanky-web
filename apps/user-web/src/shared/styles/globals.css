@@ -201,6 +201,37 @@ section[id] {
   }
 }
 
+/* A funding circle on hover (support page, FundingDirection): a short shake that dies
+   down and stops — once per hover, from the centre. Pointer devices only, never with
+   reduced motion. */
+@keyframes circle-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: -6deg;
+  }
+  30% {
+    rotate: 5deg;
+  }
+  45% {
+    rotate: -3.5deg;
+  }
+  60% {
+    rotate: 2deg;
+  }
+  75% {
+    rotate: -1deg;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .circle-wiggle:hover {
+    animation: circle-wiggle 0.7s ease-out;
+  }
+}
+
 /* The about hero's photos and house float slowly up and down (main/about hero). Each
    element sets its own `--float-duration` and a negative `--float-delay`, so they start in
    different phases and never move together; `--float-amp` is how far up. Transform only. */

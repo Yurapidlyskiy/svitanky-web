@@ -28,7 +28,7 @@ export function ProjectsSection({
   const projects = selectProjects(allProjects, activeFilter);
 
   return (
-    <section aria-labelledby="projects-title" className="pt-24 pb-[120px]" id="projects">
+    <section aria-labelledby="projects-title" className="pt-12 pb-12 min-[600px]:pt-16 min-[600px]:pb-14" id="projects">
       <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-10 px-5 min-[600px]:px-8">
         <div className="flex max-w-[720px] flex-col items-center gap-4 text-center">
           <h2
