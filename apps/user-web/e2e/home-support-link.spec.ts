@@ -30,8 +30,8 @@ test.describe('home hero support link', () => {
       context.waitForEvent('page'),
       link(page).click({ modifiers: ['ControlOrMeta'] }),
     ]);
-    await tab.waitForLoadState();
-    expect(new URL(tab.url()).pathname).toBe('/support');
+    // The tab opens on about:blank first; wait for the navigation itself, not its load.
+    await expect(tab).toHaveURL(/\/support$/);
     await expect(page).toHaveURL('/');
     await expect(link(page)).not.toHaveClass(/is-pressed/);
   });
