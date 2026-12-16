@@ -1,3 +1,4 @@
+export { ARC_HEIGHT, ArcSection } from './ArcSection';
 export { FundRequisites } from './FundRequisites';
 export { LegalPage } from './LegalPage';
 export { LegalSection } from './LegalSection';

@@ -36,8 +36,9 @@ export const HEADER_CLASSES = {
   dialogBreakpoint: 'min-[900px]:hidden',
 };
 
+/** The current page's item is a navy pill with white text; the others are white pills. */
 export function navItemClassName(isActive: boolean) {
-  return `inline-flex items-center whitespace-nowrap rounded-full px-[18px] py-[11px] text-sm font-semibold text-brand-blue no-underline shadow-pill ${motion} ${focusRing} ${
-    isActive ? 'bg-brand-sky-wash' : 'bg-white'
+  return `inline-flex items-center whitespace-nowrap rounded-full px-[18px] py-[11px] text-sm font-semibold no-underline shadow-pill ${motion} ${focusRing} ${
+    isActive ? 'bg-brand-blue text-white' : 'bg-white text-brand-blue'
   }`;
 }

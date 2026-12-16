@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { Link, usePathname } from '@/shared/i18n/navigation';
 
-import { primaryNavigation } from './navigation';
+import { isActiveNavigationItem, primaryNavigation } from './navigation';
 import { HEADER_CLASSES, navItemClassName } from './variants';
 
 export function PrimaryNavigation() {
@@ -15,7 +15,7 @@ export function PrimaryNavigation() {
     <nav aria-label={t('label')}>
       <ul className={HEADER_CLASSES.navList}>
         {primaryNavigation.map((item) => {
-          const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const isActive = isActiveNavigationItem(pathname, item.href);
 
           return (
             <li key={item.href}>

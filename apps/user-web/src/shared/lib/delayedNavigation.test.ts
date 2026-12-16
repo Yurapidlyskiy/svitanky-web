@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { shouldAnimateClick } from './delayedNavigation';
+import { inPageTarget, shouldAnimateClick } from './delayedNavigation';
 
 const PLAIN = { altKey: false, button: 0, ctrlKey: false, metaKey: false, shiftKey: false };
 
@@ -23,5 +23,17 @@ describe('shouldAnimateClick', () => {
 
   it('navigates at once when the visitor asked for reduced motion', () => {
     expect(shouldAnimateClick(PLAIN, true)).toBe(false);
+  });
+});
+
+describe('inPageTarget', () => {
+  it('reads the id of an in-page link', () => {
+    expect(inPageTarget('#story')).toBe('story');
+  });
+
+  it('is null for a link to a page, or a bare hash', () => {
+    expect(inPageTarget('/support')).toBeNull();
+    expect(inPageTarget('/about#story')).toBeNull();
+    expect(inPageTarget('#')).toBeNull();
   });
 });

@@ -27,13 +27,6 @@ type PhotoName = keyof typeof PHOTOS;
 export const HERO_TILE = { height: 180, width: 240 };
 
 /**
- * One `sizes` for every photo in the section. The browser picks a srcset entry from
- * `sizes` and the pixel ratio, not from the rendered box, so the collage and the strips
- * resolve to the same URL and each photo downloads once.
- */
-export const HERO_PHOTO_SIZES = '(max-width: 599px) 150px, 360px';
-
-/**
  * The collage, in stage units (`--u`). The stage hangs from the top of the hero, 80u down,
  * so the first photos sit 43u under the menu, whole; the bottom and the sides are what the
  * screen crops. Columns 462 and 738 leave y 181–399 empty — the free middle, centred at

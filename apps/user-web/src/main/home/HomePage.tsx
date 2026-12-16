@@ -1,4 +1,4 @@
-import { TeamSection } from '@/shared/ui';
+import { ARC_HEIGHT, TeamSection } from '@/shared/ui';
 
 import { AboutSection } from './sections/about';
 import { CommunityLifeSection } from './sections/community-life';
@@ -13,8 +13,7 @@ import { ValuesSection } from './sections/values';
 
 // `--arc-h`: how far the about section's arc reaches up over the hero's photos, below
 // the first screen. `--section-gap` is shared, so the about section can cancel it.
-const PAGE_VARS =
-  '[--arc-h:48px] min-[600px]:[--arc-h:72px] min-[900px]:[--arc-h:120px] [--section-gap:3.5rem] lg:[--section-gap:4rem]';
+const PAGE_VARS = `${ARC_HEIGHT} [--section-gap:3.5rem] lg:[--section-gap:4rem]`;
 
 export function HomePage() {
   return (

@@ -5,16 +5,17 @@ import Image from 'next/image';
 import type { RefObject } from 'react';
 
 import { ROUTES } from '@/shared/config/routes';
-import { Link } from '@/shared/i18n/navigation';
+import { Link, usePathname } from '@/shared/i18n/navigation';
 
 import { LOGO } from './logo';
 import { MobileLanguageSwitcher } from './MobileLanguageSwitcher';
-import { headerActions, primaryNavigation } from './navigation';
+import { headerActions, isActiveNavigationItem, primaryNavigation } from './navigation';
 
 const menuItemClassName =
   'block py-4 text-2xl font-black transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700';
 
-const menuLinkClassName = `${menuItemClassName} text-brand-navy hover:text-amber-500`;
+// The current page's item is in the brand blue, underlined.
+const menuLinkClassName = `${menuItemClassName} text-brand-navy hover:text-amber-500 aria-[current=page]:text-brand-blue aria-[current=page]:underline aria-[current=page]:underline-offset-8`;
 
 type MobileMenuDialogProps = {
   /** Extra classes on the dialog: the breakpoint it hides at, its entry animation. */
@@ -26,9 +27,14 @@ type MobileMenuDialogProps = {
 /** The full-screen mobile menu, portalled to <body> by MobileNavigationMenu. */
 export function MobileMenuDialog({ className, closeButtonRef, onClose }: MobileMenuDialogProps) {
   const t = useTranslations('header');
+  const pathname = usePathname();
 
   const links = [
-    ...primaryNavigation.map((item) => ({ href: item.href, label: t(`nav.${item.labelKey}`) })),
+    ...primaryNavigation.map((item) => ({
+      current: isActiveNavigationItem(pathname, item.href),
+      href: item.href,
+      label: t(`nav.${item.labelKey}`),
+    })),
     null,
     ...headerActions.map((item) => ({ href: item.href, label: t(`actions.${item.labelKey}`) })),
   ];
@@ -76,7 +82,12 @@ export function MobileMenuDialog({ className, closeButtonRef, onClose }: MobileM
           {links.map((link) =>
             link ? (
               <li key={link.label}>
-                <Link className={menuLinkClassName} href={link.href} onClick={onClose}>
+                <Link
+                  aria-current={'current' in link && link.current ? 'page' : undefined}
+                  className={menuLinkClassName}
+                  href={link.href}
+                  onClick={onClose}
+                >
                   {link.label}
                 </Link>
               </li>

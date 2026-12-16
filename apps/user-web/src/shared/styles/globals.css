@@ -89,6 +89,22 @@ section[id] {
   height: 100svh;
 }
 
+@utility min-h-first-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* The about first screen's ground, under the header and the photo composition: a little
+   wider and higher than the home one, around the copy and the house. */
+@utility bg-about-hero {
+  background: radial-gradient(
+    ellipse 60% 70% at 50% 45%,
+    var(--color-canvas) 0%,
+    var(--color-canvas) 30%,
+    var(--color-brand-sky-wash) 100%
+  );
+}
+
 /* The home first screen's single ground, under the header and the photo collage. */
 @utility bg-home-hero {
   background: radial-gradient(
@@ -141,33 +157,28 @@ section[id] {
   }
 }
 
-@keyframes sun-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes sun-pulse {
+/* The about hero's photos and house float slowly up and down (main/about hero). Each
+   element sets its own `--float-duration` and a negative `--float-delay`, so they start in
+   different phases and never move together; `--float-amp` is how far up. Transform only. */
+@keyframes hero-float {
   0%,
   100% {
-    opacity: 0.6;
-    transform: scale(1);
+    transform: translateY(0);
   }
 
   50% {
-    opacity: 1;
-    transform: scale(1.08);
+    transform: translateY(var(--float-amp, -9px));
   }
 }
 
-.sun-rays {
-  animation: sun-spin 60s linear infinite;
-  transform-box: fill-box;
-  transform-origin: center;
+.hero-float {
+  animation: hero-float var(--float-duration, 6s) ease-in-out var(--float-delay, 0s) infinite;
 }
 
-.sun-core-pulse {
-  animation: sun-pulse 5s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none;
+  }
 }
 
 /* The home hero's photos lift a little under the mouse — no shadow, transform only. The
@@ -333,10 +344,5 @@ section[id] {
     transition: none;
     transform: none;
     opacity: 1;
-  }
-
-  .sun-rays,
-  .sun-core-pulse {
-    animation: none;
   }
 }

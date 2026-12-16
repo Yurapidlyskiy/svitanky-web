@@ -1,20 +1,19 @@
 import { useTranslations } from 'next-intl';
 
-import { Reveal, Section } from '@/shared/ui';
+import { ArcSection, Reveal } from '@/shared/ui';
 
 import { OriginsCard } from './OriginsCard';
 
-/** The opening of the story, full page width: the village, the turn, and where it began. */
+/**
+ * The opening of the story, full page width: the village, the turn, and where it began.
+ * It opens the page's content on the cream arc over the hero; the hero's "Our story" link
+ * scrolls here (`#story`).
+ */
 export function PrologueSection() {
   const t = useTranslations('about.prologue');
 
   return (
-    <Section
-      aria-labelledby="prologue-title"
-      className="pb-12 pt-16 lg:pb-16 lg:pt-24"
-      contained
-      id="prologue"
-    >
+    <ArcSection aria-labelledby="prologue-title" className="pb-12 lg:pb-16" contained id="story">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-7">
           <h2
@@ -44,6 +43,6 @@ export function PrologueSection() {
       <Reveal className="mt-12 lg:mt-16" delayMs={100}>
         <OriginsCard />
       </Reveal>
-    </Section>
+    </ArcSection>
   );
 }
