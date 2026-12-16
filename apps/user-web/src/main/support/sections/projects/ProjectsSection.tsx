@@ -1,10 +1,8 @@
 import { useTranslations } from 'next-intl';
 
-import { Link } from '@/shared/i18n/navigation';
 import type { Project } from '@/shared/posts/types';
-import { Section, SectionHeading } from '@/shared/ui';
 
-import { parseProjectFilter, REPORTS_HREF, selectProjects } from './lib';
+import { parseProjectFilter, selectProjects } from './lib';
 import { ProjectCard } from './ProjectCard';
 import { ProjectStatusFilter } from './ProjectStatusFilter';
 
@@ -17,8 +15,8 @@ type ProjectsSectionProps = {
 };
 
 /**
- * The projects the donations go to, under the donation card: each with its goal and what
- * is raised, filtered by status (`?status=`). The posts come from admin-web.
+ * The projects the donations go to, under the donation card: a centred head, the status
+ * filter (`?status=`), then the cards two by two. The posts come from admin-web.
  */
 export function ProjectsSection({
   status,
@@ -30,50 +28,45 @@ export function ProjectsSection({
   const projects = selectProjects(allProjects, activeFilter);
 
   return (
-    <Section aria-label={t('label')} className="pb-16 lg:pb-20" contained id="projects">
-      <div className="flex flex-col gap-8">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-amber-strong sm:text-sm">
-            {t('eyebrow')}
-          </p>
-
-          <SectionHeading align="left" size="md" tone="navy">
+    <section aria-labelledby="projects-title" className="pt-24 pb-[120px]" id="projects">
+      <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-10 px-5 min-[600px]:px-8">
+        <div className="flex max-w-[720px] flex-col items-center gap-4 text-center">
+          <h2
+            className="text-[clamp(32px,4vw,44px)] leading-[1.1] font-black tracking-[1px] text-brand-blue"
+            id="projects-title"
+          >
             {t('title')}
-          </SectionHeading>
-
-          <p className="text-base leading-relaxed text-slate-600 sm:text-lg">{t('lede')}</p>
-
-          <p className="text-sm text-slate-500 sm:text-base">
-            {t.rich('reportsNote', {
+          </h2>
+          <p className="text-base leading-[1.65] text-ink-muted min-[600px]:text-lg">{t('lede')}</p>
+          <p className="text-[15px] text-ink-muted">
+            {/* {t.rich('reportsNote', {
               link: (chunks) => (
                 <Link
-                  className="font-bold text-brand-navy underline decoration-brand-amber-strong decoration-2 underline-offset-4 hover:text-brand-navy-muted"
+                  className="font-bold text-brand-blue shadow-[inset_0_-2px_0_var(--color-brand-yellow)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-blue"
                   href={REPORTS_HREF}
                   scroll={false}
                 >
                   {chunks}
                 </Link>
               ),
-            })}
+            })} */}
           </p>
         </div>
 
-        <div className="lg:self-end">
-          <ProjectStatusFilter activeFilter={activeFilter} />
-        </div>
+        <ProjectStatusFilter activeFilter={activeFilter} />
 
         {projects.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6">
+          <div className="grid w-full grid-cols-1 gap-5 min-[900px]:grid-cols-2 min-[900px]:gap-7">
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         ) : (
-          <p className="rounded-3xl bg-white p-10 text-center text-slate-600 shadow-sm">
+          <p className="w-full rounded-[28px] bg-white p-12 text-center text-[17px] text-ink-muted shadow-[0_0_0_1px_var(--color-pill-ring)]">
             {t(loadFailed ? 'loadError' : 'empty')}
           </p>
         )}
       </div>
-    </Section>
+    </section>
   );
 }

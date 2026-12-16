@@ -161,6 +161,46 @@ section[id] {
   }
 }
 
+/* The project status badge's lamp (support page, StatusBadge): a fundraiser's yellow lamp
+   breathes light, a planned project's blue one blinks slowly. Only box-shadow and opacity
+   move, so nothing shifts. Off with reduced motion. */
+@keyframes lamp-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 193 72 / 0.75);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgb(255 193 72 / 0);
+  }
+}
+
+@keyframes lamp-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.lamp-glow {
+  animation: lamp-glow 1.6s ease-out infinite;
+}
+
+.lamp-blink {
+  animation: lamp-blink 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-glow,
+  .lamp-blink {
+    animation: none;
+  }
+}
+
 /* The about hero's photos and house float slowly up and down (main/about hero). Each
    element sets its own `--float-duration` and a negative `--float-delay`, so they start in
    different phases and never move together; `--float-amp` is how far up. Transform only. */
