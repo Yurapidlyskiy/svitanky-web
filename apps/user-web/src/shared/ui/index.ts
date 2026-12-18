@@ -4,6 +4,8 @@ export { Horizon } from './Horizon';
 export { LegalPage } from './LegalPage';
 export { LegalSection } from './LegalSection';
 export { PageHero } from './PageHero';
+export { Polaroid } from './Polaroid';
+export type { PolaroidTape } from './Polaroid';
 export { Reveal } from './Reveal';
 export { ScrollToTopButton } from './ScrollToTopButton';
 export { Section } from './Section';

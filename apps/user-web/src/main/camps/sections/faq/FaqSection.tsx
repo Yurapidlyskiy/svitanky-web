@@ -3,11 +3,12 @@ import Image from 'next/image';
 
 import { Section } from '@/shared/ui';
 
-import { CAMP_FAQ_ITEMS, CAMP_FAQ_PHOTO } from './content';
+import { FAQ_ITEMS, FAQ_PHOTO } from './content';
 import { FaqAccordionItem } from './FaqAccordionItem';
 
-export function CampFaqSection() {
-  const t = useTranslations('news.campFaq');
+/** Questions parents and teens ask about the camps, beside a camp photo. */
+export function FaqSection() {
+  const t = useTranslations('camps.faq');
 
   return (
     <Section
@@ -17,7 +18,7 @@ export function CampFaqSection() {
     >
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
-          {CAMP_FAQ_ITEMS.map((id) => (
+          {FAQ_ITEMS.map((id) => (
             <FaqAccordionItem
               answer={t(`items.${id}.answer`)}
               key={id}
@@ -32,7 +33,7 @@ export function CampFaqSection() {
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            src={CAMP_FAQ_PHOTO}
+            src={FAQ_PHOTO}
           />
         </div>
       </div>

@@ -1,5 +1,7 @@
 import type { StaticImageData } from 'next/image';
 
+import type { PolaroidTape } from '@/shared/ui';
+
 import campfire from '../../../../../public/assets/images/home/hero/campfire.jpg';
 import lineup from '../../../../../public/assets/images/home/hero/lineup.jpg';
 import mountains from '../../../../../public/assets/images/home/hero/mountains.jpg';
@@ -9,12 +11,12 @@ export type PolaroidId = 'campfire' | 'lineup' | 'mountains' | 'station';
 /** A tilt and its tape's angle, in degrees. */
 type Pose = { tilt: number; tape: number };
 
-export type Polaroid = {
+export type RopePhoto = {
   id: PolaroidId;
   /** A static import, or a path in /public (the `.JPG` files have no import typing). */
   src: StaticImageData | string;
   position: string;
-  tape: 'blue' | 'sky' | 'yellow';
+  tape: PolaroidTape;
   /** ≥1100: its top-left on the 1440-wide stage, in stage px. */
   desktop: Pose & { left: number; top: number };
   /** 640–1099: its centre in % of the width, its top in px of a 768-wide stage. */
@@ -25,7 +27,7 @@ export type Polaroid = {
 
 // Each top sits on the rope where it passes (tablet: y ≈ 110 at 19.5 % / 80.5 %, 128 in
 // the middle). The alt texts live in the messages: `camps.hero.photos.<id>`.
-export const POLAROIDS: Polaroid[] = [
+export const POLAROIDS: RopePhoto[] = [
   {
     desktop: { left: 125, tape: 10, tilt: -7, top: 242 },
     id: 'mountains',

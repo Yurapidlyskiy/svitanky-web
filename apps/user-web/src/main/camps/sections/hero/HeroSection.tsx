@@ -1,7 +1,5 @@
 import { useTranslations } from 'next-intl';
 
-import { montserrat } from '@/shared/fonts/montserrat';
-
 import { RopeStage } from './RopeStage';
 
 // Sky at the top, warming to cream under the arc.
@@ -35,7 +33,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="camps-hero-title"
-      className={`${montserrat.variable} font-montserrat isolate -mt-(--site-header-height) overflow-x-clip pb-[calc(var(--arc-h)+40px)] min-[1100px]:pb-(--arc-h) ${GROUND}`}
+      className={`isolate -mt-(--site-header-height) overflow-x-clip pb-[calc(var(--arc-h)+40px)] min-[1100px]:pb-(--arc-h) ${GROUND}`}
     >
       <div className="flex flex-col min-[1100px]:h-first-screen min-[1100px]:min-h-[560px]">
         <div className="h-(--site-header-height) flex-none" />

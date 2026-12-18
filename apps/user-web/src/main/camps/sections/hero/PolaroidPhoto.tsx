@@ -1,13 +1,8 @@
-import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
-import type { Polaroid } from './content';
+import { Polaroid } from '@/shared/ui';
 
-const TAPE = {
-  blue: 'bg-brand-blue',
-  sky: 'bg-brand-sky-soft',
-  yellow: 'bg-brand-yellow',
-};
+import type { RopePhoto } from './content';
 
 // `--pw` (its width) and the stage unit (`--k` below 1100, `--u` above) come from the
 // stage. Phones: centred; tablets: centred on `--tx`; desktop: top-left in stage px.
@@ -18,12 +13,12 @@ const FIGURE =
 
 type PolaroidPhotoProps = {
   alt: string;
-  polaroid: Polaroid;
+  polaroid: RopePhoto;
 };
 
 /**
- * One photo on the rope: a white polaroid card, held at its top by a strip of tape. Its
- * frame and tape are shares of its own width, so it scales; its tilt and the tape's angle
+ * One photo on the rope: the shared polaroid, its frame and tape as shares of its own
+ * width, so it scales; its tilt and the tape's angle
  * per layout are picked in globals.css (`.polaroid`), where it also sways from the tape.
  * A photo a layout does not have is `display: none`.
  */
@@ -50,21 +45,16 @@ export function PolaroidPhoto({ alt, polaroid }: PolaroidPhotoProps) {
         } as CSSProperties
       }
     >
-      <span
-        aria-hidden="true"
-        className={`polaroid-tape absolute top-0 left-1/2 z-2 aspect-[26/48] w-[9.6%] -translate-x-1/2 -translate-y-1/3 rounded-[9px] shadow-[0_4px_8px_-4px_rgb(14_42_68/0.5)] min-[640px]:aspect-[30/54] min-[640px]:w-[12%] ${TAPE[polaroid.tape]}`}
+      <Polaroid
+        alt={alt}
+        cardClassName="px-[4.4%] pt-[4.4%] pb-[17.6%] transition-[scale] duration-300 ease-out min-[640px]:px-[5.6%] min-[640px]:pt-[5.6%] min-[640px]:pb-[21%] motion-safe:group-hover:scale-[1.04]"
+        imageClassName="aspect-square h-auto"
+        position={polaroid.position}
+        sizes="(max-width: 639px) 300px, 250px"
+        src={polaroid.src}
+        tape={polaroid.tape}
+        tapeClassName="polaroid-tape aspect-[26/48] w-[9.6%] min-[640px]:aspect-[30/54] min-[640px]:w-[12%]"
       />
-      <div className="rounded-md bg-white px-[4.4%] pt-[4.4%] pb-[17.6%] shadow-[0_30px_44px_-26px_rgb(14_42_68/0.35),0_2px_4px_rgb(14_42_68/0.08)] transition-[scale] duration-300 ease-out min-[640px]:px-[5.6%] min-[640px]:pt-[5.6%] min-[640px]:pb-[21%] motion-safe:group-hover:scale-[1.04]">
-        <Image
-          alt={alt}
-          className="block aspect-square h-auto w-full rounded-[2px] object-cover"
-          height={600}
-          sizes="(max-width: 639px) 300px, 250px"
-          src={polaroid.src}
-          style={{ objectPosition: polaroid.position }}
-          width={600}
-        />
-      </div>
     </figure>
   );
 }

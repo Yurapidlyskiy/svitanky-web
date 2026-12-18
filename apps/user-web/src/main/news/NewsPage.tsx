@@ -3,7 +3,6 @@ import { getLocale } from 'next-intl/server';
 import { redirect } from '@/shared/i18n/navigation';
 import { loadPosts } from '@/shared/posts/posts';
 
-import { CampFaqSection } from './sections/camp-faq';
 import { CampProgramSection } from './sections/camp-program';
 import { CampsHighlightSection } from './sections/camps-highlight';
 import {
@@ -44,8 +43,6 @@ export async function NewsPage({ searchParams }: NewsPageProps) {
         items={filterNewsItems(posts.items, activeFilter)}
         loadFailed={posts.failed}
       />
-
-      {activeFilter === 'camps' ? <CampFaqSection /> : null}
     </>
   );
 }
