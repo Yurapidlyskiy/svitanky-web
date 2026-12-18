@@ -7,6 +7,7 @@ import { setRouteLocale } from './routeLocale';
 type Page =
   | 'about'
   | 'activities'
+  | 'camps'
   | 'dataConsent'
   | 'home'
   | 'news'

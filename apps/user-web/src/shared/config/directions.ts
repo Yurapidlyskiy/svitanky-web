@@ -22,7 +22,8 @@ export const DIRECTIONS: Direction[] = [
     imageFocalPoint: 'upper',
   },
   {
-    href: `${ROUTES.activities}/camps`,
+    // Its own page with its own route (app/[locale]/activities/camps), not the placeholder.
+    href: ROUTES.camps,
     id: 'camps',
     image: '/assets/images/activities/camps-activity.JPG',
   },
