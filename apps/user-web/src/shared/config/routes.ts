@@ -2,6 +2,7 @@
 export const ROUTES = {
   about: '/about',
   activities: '/activities',
+  camps: '/activities/camps',
   dataConsent: '/data-consent',
   home: '/',
   news: '/news',

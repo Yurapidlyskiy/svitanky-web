@@ -421,3 +421,69 @@ section[id] {
     opacity: 1;
   }
 }
+
+/* The camps hero's polaroids (camps/sections/hero, PolaroidPhoto). Each layout has its
+   own tilt and tape angle (`--tilt-m/t/d`, `--tape-m/t/d`). They hang on the rope and
+   sway from the tape, each at its own pace: the pivot is the tape's top (a third of the
+   tape's height above the card), the swing a little wider on desktop. Still with reduced
+   motion. */
+.polaroid {
+  --r: var(--tilt-m);
+  --sway: 1.6deg;
+  transform: rotate(var(--r));
+  transform-origin: 50% calc(-0.059 * var(--pw));
+}
+
+.polaroid-tape {
+  rotate: var(--tape-m);
+}
+
+@media (min-width: 640px) {
+  .polaroid {
+    --r: var(--tilt-t);
+    transform-origin: 50% calc(-0.074 * var(--pw));
+  }
+  .polaroid-tape {
+    rotate: var(--tape-t);
+  }
+}
+
+@media (min-width: 1100px) {
+  .polaroid {
+    --r: var(--tilt-d);
+    --sway: 2.2deg;
+    transform-origin: 50% calc(-18 * var(--u));
+  }
+  .polaroid-tape {
+    rotate: var(--tape-d);
+  }
+}
+
+@keyframes polaroid-sway {
+  0%,
+  100% {
+    transform: rotate(var(--r));
+  }
+  50% {
+    transform: rotate(calc(var(--r) + var(--sway)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .polaroid {
+    animation: polaroid-sway 6s ease-in-out infinite;
+  }
+  /* By figure, not by child: the ropes are siblings too. */
+  .polaroid:nth-of-type(2n) {
+    animation-duration: 7s;
+    animation-delay: -2s;
+  }
+  .polaroid:nth-of-type(3n) {
+    animation-duration: 5.5s;
+    animation-delay: -3.5s;
+  }
+  .polaroid:nth-of-type(4n) {
+    animation-duration: 6.4s;
+    animation-delay: -4.8s;
+  }
+}

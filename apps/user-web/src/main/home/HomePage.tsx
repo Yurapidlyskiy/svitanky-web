@@ -9,7 +9,6 @@ import { LocationSection } from './sections/location';
 import { RaisingFundsSection } from './sections/raising-funds';
 import { ValuesSection } from './sections/values';
 // Not on the home page for now; the section is kept for later.
-// import { VideoSection } from './sections/video';
 
 // `--arc-h`: how far the about section's arc reaches up over the hero's photos, below
 // the first screen. `--section-gap` is shared, so the about section can cancel it.
@@ -29,7 +28,6 @@ export function HomePage() {
       <GallerySection />
       <RaisingFundsSection />
       <JoinCommunitySection />
-      {/* <VideoSection /> */}
       <TeamSection className="pb-16 lg:pb-20" />
     </div>
   );
